@@ -9,6 +9,7 @@ import EditProfile from "./pages/EditProfile";
 import UserProfile from "./pages/userProfile";
 import FollowList from "./pages/FollowList";
 import Notifications from "./pages/Notifications";
+import ForgotPassword from "./pages/ForgotPassword";
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
                 <Route path="/profile/:username" element={<UserProfile />} />
                 <Route path="/edit-profile" element={<EditProfile />} />
                 <Route path="/notifications" element={<Notifications />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
             </Routes>
         </BrowserRouter>
     );

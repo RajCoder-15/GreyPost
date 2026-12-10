@@ -102,6 +102,16 @@ function Login() {
                             />
                         </div>
 
+                        <div className="flex justify-end">
+                            <button
+                                type="button"
+                                onClick={() => navigate("/forgot-password")}
+                                className="text-sm font-semibold text-[#75418C] transition hover:text-[#492747] hover:underline"
+                            >
+                            Forgot password?
+                            </button>
+                        </div>
+
                         {error && (
                             <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-500/20 bg-red-500/[0.07] p-3 text-sm text-red-300">
                                 <AlertCircle size={17} className="mt-0.5 shrink-0" />

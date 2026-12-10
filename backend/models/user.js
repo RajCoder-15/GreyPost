@@ -1,43 +1,73 @@
-const mongoose = require ('mongoose');
+
+const mongoose = require("mongoose");
+
 mongoose.connect("mongodb://127.0.0.1:27017/projectdb");
 
 const userSchema = mongoose.Schema({
-    username:{
+    username: {
         type: String,
         required: true,
         unique: true
-    }, 
+    },
 
-    name:{
+    name: {
         type: String,
         required: true
-    }, 
+    },
 
-    
     bio: {
         type: String,
         default: "",
         maxlength: 160
     },
 
-
-    email:{
+    email: {
         type: String,
-        required:  true, 
-        unique:true
+        required: true,
+        unique: true
     },
 
-    password:{
+    password: {
         type: String,
         required: true
     },
 
-    age:{
+    resetPasswordOtpHash: {
+        type: String,
+        default: null
+    },
+
+    resetPasswordOtpExpiresAt: {
+        type: Date,
+        default: null
+    },
+
+    resetPasswordOtpAttempts: {
+        type: Number,
+        default: 0
+    },
+
+    resetPasswordOtpLastSentAt: {
+        type: Date,
+        default: null
+    },
+
+    resetPasswordTokenHash: {
+        type: String,
+        default: null
+    },
+
+    resetPasswordTokenExpiresAt: {
+        type: Date,
+        default: null
+    },
+
+    age: {
         type: Number,
         required: true
     },
 
-    profilepic:{
+    profilepic: {
         type: String,
         default: "default.webp"
     },
@@ -46,25 +76,27 @@ const userSchema = mongoose.Schema({
         type: String,
         default: ""
     },
-    
-    posts:[
-        {type:mongoose.Schema.Types.ObjectId, ref:"post"}
+
+    posts: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "post"
+        }
     ],
 
     followers: [
-    {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "user"
-    }
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "user"
+        }
     ],
 
     following: [
-    {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "user"
-    }
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "user"
+        }
     ]
+});
 
-})
-
-module.exports = mongoose.model('user', userSchema);
+module.exports = mongoose.model("user", userSchema);
