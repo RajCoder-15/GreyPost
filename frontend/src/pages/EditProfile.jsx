@@ -134,15 +134,15 @@ function EditProfile() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#0b0b10] text-white">
+      <main className="flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#fffdf9] text-[#352b23]">
         <div className="flex flex-col items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#c58a68]/20 bg-[#a45b37]/10">
             <LoaderCircle
               size={30}
-              className="animate-spin text-violet-400"
+              className="animate-spin text-[#a45b37]"
             />
           </div>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-[#796b5d]">
             Loading your profile...
           </p>
         </div>
@@ -151,10 +151,10 @@ function EditProfile() {
   }
 
   return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-[#0b0b10] px-4 py-8 text-white sm:px-6 sm:py-12">
+    <main className="relative min-h-screen w-full overflow-hidden bg-white px-4 py-8 text-[#352b23] sm:px-6 sm:py-12">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[38rem] max-w-full -translate-x-1/2 rounded-full bg-violet-600/[0.12] blur-[120px]"
+        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[38rem] max-w-full -translate-x-1/2 rounded-full bg-[#87472b]/[0.12] blur-[120px]"
       />
 
       <div
@@ -166,26 +166,26 @@ function EditProfile() {
         <button
           type="button"
           onClick={() => navigate("/profile")}
-          className="mb-6 inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-400 transition hover:border-violet-400/30 hover:bg-violet-500/[0.08] hover:text-white"
+          className="mb-6 inline-flex items-center gap-2 rounded-xl border border-[#e8ded2] bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-[#796b5d] transition hover:border-[#c58a68]/30 hover:bg-[#a45b37]/[0.08] hover:text-[#352b23]"
         >
           <ArrowLeft size={17} />
           Back to Profile
         </button>
 
-        <section className="overflow-hidden rounded-3xl border border-white/[0.09] bg-[#121218] shadow-2xl shadow-black/20">
-          <div className="relative overflow-hidden border-b border-white/[0.07] bg-gradient-to-br from-violet-950/70 via-[#201a31] to-[#121218] px-5 py-7 sm:px-8 sm:py-9">
+        <section className="overflow-hidden rounded-3xl border border-[#e8ded2] bg-white shadow-2xl shadow-black/20">
+          <div className="relative overflow-hidden border-b border-[#e8ded2] bg-gradient-to-br from-[#a45b37]/70 via-[#e8ded2] to-[#f4eee5] px-5 py-7 sm:px-8 sm:py-9">
             <div
               aria-hidden="true"
-              className="absolute -right-10 -top-20 h-56 w-56 rounded-full border border-violet-300/[0.12] bg-violet-400/[0.04]"
+              className="absolute -right-10 -top-20 h-56 w-56 rounded-full border border-[#d7b39b]/[0.12] bg-[#b96e49]/[0.04]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute -right-2 -top-12 h-40 w-40 rounded-full border border-violet-300/[0.10]"
+              className="absolute -right-2 -top-12 h-40 w-40 rounded-full border border-[#d7b39b]/[0.10]"
             />
 
             <div className="relative flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-violet-300/20 bg-violet-400/10 text-violet-200 shadow-lg shadow-violet-950/20">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#d7b39b]/20 bg-[#b96e49]/10 text-[#87472b] shadow-lg shadow-[#a45b37]/10">
                 <UserRound size={27} />
               </div>
 
@@ -194,7 +194,7 @@ function EditProfile() {
                   Edit Profile
                 </h1>
 
-                <p className="mt-2 max-w-md text-sm leading-6 text-zinc-400">
+                <p className="mt-2 max-w-md text-sm leading-6 text-[#796b5d]">
                   Make your profile yours. Update your details and let the community get to know you.
                 </p>
               </div>
@@ -239,9 +239,9 @@ function EditProfile() {
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-2.5 flex items-center gap-2 text-sm font-medium text-zinc-200"
+                  className="mb-2.5 flex items-center gap-2 text-sm font-medium text-[#514438]"
                 >
-                  <UserRound size={16} className="text-violet-300" />
+                  <UserRound size={16} className="text-[#a45b37]" />
                   Full Name
                 </label>
 
@@ -254,10 +254,10 @@ function EditProfile() {
                   required
                   placeholder="Enter your name"
                   autoComplete="name"
-                  className="w-full rounded-xl border border-white/[0.09] bg-[#0b0b10] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-zinc-600 hover:border-white/[0.15] focus:border-violet-400/60 focus:ring-4 focus:ring-violet-500/[0.08]"
+                  className="w-full rounded-xl border border-[#e8ded2] bg-white px-4 py-3.5 text-sm text-[#352b23] outline-none transition placeholder:text-[#a99a8b] hover:border-white/[0.15] focus:border-[#c58a68]/60 focus:ring-4 focus:ring-[#a45b37]/[0.08]"
                 />
 
-                <div className="mt-2 text-right text-xs text-zinc-600">
+                <div className="mt-2 text-right text-xs text-[#a99a8b]">
                   {name.length}/80
                 </div>
               </div>
@@ -265,14 +265,14 @@ function EditProfile() {
               <div>
                 <label
                   htmlFor="username"
-                  className="mb-2.5 flex items-center gap-2 text-sm font-medium text-zinc-200"
+                  className="mb-2.5 flex items-center gap-2 text-sm font-medium text-[#514438]"
                 >
-                  <AtSign size={16} className="text-violet-300" />
+                  <AtSign size={16} className="text-[#a45b37]" />
                   Username
                 </label>
 
-                <div className="flex min-w-0 items-center overflow-hidden rounded-xl border border-white/[0.09] bg-[#0b0b10] transition hover:border-white/[0.15] focus-within:border-violet-400/60 focus-within:ring-4 focus-within:ring-violet-500/[0.08]">
-                  <span className="pl-4 text-sm text-violet-300">
+                <div className="flex min-w-0 items-center overflow-hidden rounded-xl border border-[#e8ded2] bg-white transition hover:border-white/[0.15] focus-within:border-[#c58a68]/60 focus-within:ring-4 focus-within:ring-violet-500/[0.08]">
+                  <span className="pl-4 text-sm text-[#a45b37]">
                     @
                   </span>
 
@@ -285,11 +285,11 @@ function EditProfile() {
                     required
                     placeholder="yourusername"
                     autoComplete="username"
-                    className="w-full min-w-0 bg-transparent px-2 py-3.5 text-sm text-white outline-none placeholder:text-zinc-600"
+                    className="w-full min-w-0 bg-transparent px-2 py-3.5 text-sm text-[#352b23] outline-none placeholder:text-[#a99a8b]"
                   />
                 </div>
 
-                <p className="mt-2 text-xs text-zinc-500">
+                <p className="mt-2 text-xs text-[#998777]">
                   This is how people will find you on GreyPost.
                 </p>
               </div>
@@ -298,17 +298,17 @@ function EditProfile() {
                 <div className="mb-2.5 flex items-center justify-between gap-3">
                   <label
                     htmlFor="bio"
-                    className="flex items-center gap-2 text-sm font-medium text-zinc-200"
+                    className="flex items-center gap-2 text-sm font-medium text-[#514438]"
                   >
-                    <FileText size={16} className="text-violet-300" />
+                    <FileText size={16} className="text-[#a45b37]" />
                     About You
                   </label>
 
                   <span
                     className={`shrink-0 text-xs tabular-nums ${
                       bio.length >= 150
-                        ? "text-violet-300"
-                        : "text-zinc-500"
+                        ? "text-[#a45b37]"
+                        : "text-[#998777]"
                     }`}
                   >
                     {bio.length}/160
@@ -322,20 +322,20 @@ function EditProfile() {
                   maxLength={160}
                   rows={4}
                   placeholder="Share a little about yourself, your interests, or what you love..."
-                  className="w-full resize-none rounded-xl border border-white/[0.09] bg-[#0b0b10] px-4 py-3.5 text-sm leading-6 text-white outline-none transition placeholder:text-zinc-600 hover:border-white/[0.15] focus:border-violet-400/60 focus:ring-4 focus:ring-violet-500/[0.08]"
+                  className="w-full resize-none rounded-xl border border-[#e8ded2] bg-white px-4 py-3.5 text-sm leading-6 text-white outline-none transition placeholder:text-[#a99a8b] hover:border-white/[0.15] focus:border-[#c58a68]/60 focus:ring-4 focus:ring-[#a45b37]/[0.08]"
                 />
 
-                <p className="mt-2 text-xs text-zinc-500">
+                <p className="mt-2 text-xs text-[#998777]">
                   Keep it short and make it yours.
                 </p>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-white/[0.07] pt-6 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-[#e8ded2] pt-6 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => navigate("/profile")}
                   disabled={saving}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold text-[#66584b] transition hover:border-white/20 hover:bg-[#f4eee5] hover:text-[#352b23] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <ArrowLeft size={16} />
                   Cancel
@@ -344,7 +344,7 @@ function EditProfile() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-violet-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:bg-violet-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#a45b37] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#a45b37]/10 transition hover:bg-[#b96e49] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {saving ? (
                     <LoaderCircle size={17} className="animate-spin" />
@@ -358,8 +358,8 @@ function EditProfile() {
           </div>
         </section>
 
-        <p className="mt-6 text-center text-xs text-zinc-600">
-          Your profile, your identity. <span className="text-violet-400">GreyPost.</span>
+        <p className="mt-6 text-center text-xs text-[#a99a8b]">
+          Your profile, your identity. <span className="text-[#a45b37]">GreyPost.</span>
         </p>
       </div>
     </main>

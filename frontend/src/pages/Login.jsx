@@ -43,35 +43,35 @@ function Login() {
     }
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-[#09090b] px-4 py-10 text-white">
+        <main className="flex min-h-screen items-center justify-center bg-[#faf7f1] px-4 py-10 text-[#352b23]">
             <div className="w-full max-w-md">
                 <div className="mb-8 text-center">
-                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#c58a68]/20 bg-[#a45b37]/10 text-[#a45b37]">
                         <MessageSquareText size={27} strokeWidth={1.8} />
                     </div>
 
                     <h1 className="text-3xl font-bold tracking-tight">
-                        Grey<span className="text-violet-400">Post</span>
+                        Grey<span className="text-[#a45b37]">Post</span>
                     </h1>
 
-                    <p className="mt-2 text-sm text-zinc-400">
+                    <p className="mt-2 text-sm text-[#796b5d]">
                         Your space, your voice.
                     </p>
                 </div>
 
-                <section className="rounded-2xl border border-white/[0.08] bg-[#111113] p-6 shadow-2xl shadow-black/30 sm:p-8">
+                <section className="rounded-2xl border border-[#e8ded2] bg-white p-6 shadow-2xl shadow-black/30 sm:p-8">
                     <div className="mb-7">
                         <h2 className="text-2xl font-semibold tracking-tight">
                             Welcome back
                         </h2>
-                        <p className="mt-2 text-sm text-zinc-400">
+                        <p className="mt-2 text-sm text-[#796b5d]">
                             Log in to your GreyPost account.
                         </p>
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
                         <div className="space-y-2">
-                            <label htmlFor="login-email" className="text-sm font-medium text-zinc-300">
+                            <label htmlFor="login-email" className="text-sm font-medium text-[#66584b]">
                                 Email address
                             </label>
                             <input
@@ -82,12 +82,12 @@ function Login() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 autoComplete="email"
                                 required
-                                className="w-full rounded-xl border border-zinc-800 bg-[#0b0b0d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15"
+                                className="w-full rounded-xl border border-[#e4d9cb] bg-[#fffdf9] px-4 py-3 text-sm text-[#352b23] outline-none transition placeholder:text-[#a99a8b] focus:border-[#a45b37] focus:ring-2 focus:ring-[#a45b37]/15"
                             />
                         </div>
 
                         <div className="space-y-2">
-                            <label htmlFor="login-password" className="text-sm font-medium text-zinc-300">
+                            <label htmlFor="login-password" className="text-sm font-medium text-[#66584b]">
                                 Password
                             </label>
                             <input
@@ -98,7 +98,7 @@ function Login() {
                                 onChange={(e) => setPassword(e.target.value)}
                                 autoComplete="current-password"
                                 required
-                                className="w-full rounded-xl border border-zinc-800 bg-[#0b0b0d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15"
+                                className="w-full rounded-xl border border-[#e4d9cb] bg-[#fffdf9] px-4 py-3 text-sm text-[#352b23] outline-none transition placeholder:text-[#a99a8b] focus:border-[#a45b37] focus:ring-2 focus:ring-[#a45b37]/15"
                             />
                         </div>
 
@@ -112,28 +112,28 @@ function Login() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-400/50 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#87472b] py-3 text-sm font-semibold text-white transition hover:bg-[#a45b37] focus:outline-none focus:ring-2 focus:ring-[#c58a68]/50 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             {loading && <LoaderCircle size={18} className="animate-spin" />}
                             {loading ? "Logging in..." : "Log in"}
                         </button>
                     </form>
 
-                    <div className="my-6 border-t border-white/[0.07]" />
+                    <div className="my-6 border-t border-[#e8ded2]" />
 
-                    <p className="text-center text-sm text-zinc-400">
+                    <p className="text-center text-sm text-[#796b5d]">
                         Don't have an account?{" "}
                         <button
                             type="button"
                             onClick={() => navigate("/register")}
-                            className="font-semibold text-violet-400 transition hover:text-violet-300"
+                            className="font-semibold text-[#a45b37] transition hover:text-[#a45b37]"
                         >
                             Create one
                         </button>
                     </p>
                 </section>
 
-                <p className="mt-6 text-center text-xs text-zinc-600">
+                <p className="mt-6 text-center text-xs text-[#a99a8b]">
                     GREYPOST · YOUR SPACE, YOUR VOICE
                 </p>
             </div>

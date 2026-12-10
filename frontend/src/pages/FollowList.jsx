@@ -100,20 +100,20 @@ function FollowList() {
     }
 
     return (
-        <main className="min-h-screen overflow-x-hidden bg-[#09090b] px-4 py-8 text-white sm:py-12">
+        <main className="min-h-screen overflow-x-hidden bg-[#faf7f1] px-4 py-8 text-[#352b23] sm:py-12">
             <section className="mx-auto w-full max-w-2xl">
                 <button
                     type="button"
                     onClick={() => navigate("/profile")}
-                    className="mb-7 inline-flex items-center gap-2 rounded-lg text-sm text-zinc-400 transition hover:text-white"
+                    className="mb-7 inline-flex items-center gap-2 rounded-lg text-sm text-[#796b5d] transition hover:text-[#352b23]"
                 >
                     <ArrowLeft size={18} />
                     Back to Profile
                 </button>
 
-                <div className="mb-7 rounded-2xl border border-white/[0.08] bg-[#111113] p-5 sm:p-7">
+                <div className="mb-7 rounded-2xl border border-[#e8ded2] bg-white p-5 sm:p-7">
                     <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#c58a68]/20 bg-[#a45b37]/10 text-[#a45b37]">
                             <Icon size={24} strokeWidth={1.8} />
                         </div>
 
@@ -121,7 +121,7 @@ function FollowList() {
                             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
                                 {title}
                             </h1>
-                            <p className="mt-1 text-sm text-zinc-400">
+                            <p className="mt-1 text-sm text-[#796b5d]">
                                 {isFollowers
                                     ? "People who follow your profile"
                                     : "People you're connected with"}
@@ -129,8 +129,8 @@ function FollowList() {
                         </div>
 
                         {!loading && !error && (
-                            <div className="shrink-0 rounded-xl border border-violet-400/20 bg-violet-500/10 px-3 py-2">
-                                <span className="text-sm font-semibold tabular-nums text-violet-300">
+                            <div className="shrink-0 rounded-xl border border-[#c58a68]/20 bg-[#a45b37]/10 px-3 py-2">
+                                <span className="text-sm font-semibold tabular-nums text-[#a45b37]">
                                     {users.length}
                                 </span>
                             </div>
@@ -139,52 +139,52 @@ function FollowList() {
                 </div>
 
                 <div className="mb-4 flex items-center justify-between">
-                    <h2 className="text-sm font-semibold text-zinc-300">
+                    <h2 className="text-sm font-semibold text-[#66584b]">
                         {isFollowers ? "Your followers" : "Following"}
                     </h2>
                     {!loading && !error && users.length > 0 && (
-                        <span className="text-xs text-zinc-500">
+                        <span className="text-xs text-[#998777]">
                             {users.length} {users.length === 1 ? "person" : "people"}
                         </span>
                     )}
                 </div>
 
                 {loading ? (
-                    <div className="flex flex-col items-center justify-center rounded-2xl border border-white/[0.08] bg-[#111113] px-6 py-16">
-                        <LoaderCircle size={28} className="animate-spin text-violet-400" />
-                        <p className="mt-4 text-sm text-zinc-400">
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#e8ded2] bg-white px-6 py-16">
+                        <LoaderCircle size={28} className="animate-spin text-[#a45b37]" />
+                        <p className="mt-4 text-sm text-[#796b5d]">
                             Loading {title.toLowerCase()}...
                         </p>
                     </div>
                 ) : error ? (
-                    <div className="rounded-2xl border border-red-500/20 bg-[#111113] px-6 py-12 text-center">
+                    <div className="rounded-2xl border border-red-500/20 bg-white px-6 py-12 text-center">
                         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
                             <AlertCircle size={24} />
                         </div>
                         <p className="mt-4 font-medium text-white">
                             Couldn't load the list
                         </p>
-                        <p className="mx-auto mt-2 max-w-sm text-sm text-zinc-400">
+                        <p className="mx-auto mt-2 max-w-sm text-sm text-[#796b5d]">
                             {error}
                         </p>
                         <button
                             type="button"
                             onClick={() => setRetryCount((count) => count + 1)}
-                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-500"
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#87472b] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a45b37]"
                         >
                             <RefreshCw size={16} />
                             Try again
                         </button>
                     </div>
                 ) : users.length === 0 ? (
-                    <div className="rounded-2xl border border-white/[0.08] bg-[#111113] px-6 py-14 text-center">
-                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-400/15 bg-violet-500/10 text-violet-300">
+                    <div className="rounded-2xl border border-[#e8ded2] bg-white px-6 py-14 text-center">
+                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#c58a68]/15 bg-[#a45b37]/10 text-[#a45b37]">
                             <UserRound size={27} strokeWidth={1.7} />
                         </div>
                         <h3 className="mt-5 text-lg font-semibold">
                             No {title.toLowerCase()} yet
                         </h3>
-                        <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-zinc-400">
+                        <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-[#796b5d]">
                             {isFollowers
                                 ? "When people follow your profile, they'll appear here."
                                 : "People you follow will appear here."}
@@ -192,13 +192,13 @@ function FollowList() {
                         <button
                             type="button"
                             onClick={() => navigate("/")}
-                            className="mt-6 rounded-xl border border-violet-400/20 bg-violet-500/10 px-4 py-2.5 text-sm font-semibold text-violet-300 transition hover:bg-violet-500/15"
+                            className="mt-6 rounded-xl border border-[#c58a68]/20 bg-[#a45b37]/10 px-4 py-2.5 text-sm font-semibold text-[#a45b37] transition hover:bg-[#a45b37]/15"
                         >
                             Explore GreyPost
                         </button>
                     </div>
                 ) : (
-                    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113]">
+                    <div className="overflow-hidden rounded-2xl border border-[#e8ded2] bg-white">
                         {users.map((user, index) => {
                             const profileImage = getProfileImage(user);
 
@@ -211,13 +211,13 @@ function FollowList() {
                                             `/profile/${encodeURIComponent(user.username)}`
                                         )
                                     }
-                                    className={`group flex w-full min-w-0 items-center gap-3 px-4 py-4 text-left transition hover:bg-violet-500/[0.06] sm:gap-4 sm:px-5 ${
+                                    className={`group flex w-full min-w-0 items-center gap-3 px-4 py-4 text-left transition hover:bg-[#a45b37]/[0.06] sm:gap-4 sm:px-5 ${
                                         index !== users.length - 1
-                                            ? "border-b border-white/[0.06]"
+                                            ? "border-b border-[#e8ded2]"
                                             : ""
                                     }`}
                                 >
-                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/[0.08] bg-zinc-800">
+                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#e8ded2] bg-[#eee5da]">
                                         {profileImage ? (
                                             <img
                                                 src={profileImage}
@@ -227,23 +227,23 @@ function FollowList() {
                                         ) : (
                                             <UserRound
                                                 size={23}
-                                                className="text-zinc-400"
+                                                className="text-[#796b5d]"
                                             />
                                         )}
                                     </div>
 
                                     <div className="min-w-0 flex-1">
-                                        <p className="truncate text-sm font-semibold text-zinc-100 transition group-hover:text-violet-300 sm:text-base">
+                                        <p className="truncate text-sm font-semibold text-[#352b23] transition group-hover:text-[#a45b37] sm:text-base">
                                             {user.name || user.username}
                                         </p>
-                                        <p className="mt-1 truncate text-sm text-zinc-500">
+                                        <p className="mt-1 truncate text-sm text-[#998777]">
                                             @{user.username}
                                         </p>
                                     </div>
 
                                     <ChevronRight
                                         size={19}
-                                        className="shrink-0 text-zinc-600 transition group-hover:translate-x-0.5 group-hover:text-violet-400"
+                                        className="shrink-0 text-[#a99a8b] transition group-hover:translate-x-0.5 group-hover:text-[#a45b37]"
                                     />
                                 </button>
                             );

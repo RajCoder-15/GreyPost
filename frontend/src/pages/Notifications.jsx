@@ -127,8 +127,8 @@ function Notifications() {
         if (notification.type === "comment") {
             return {
                 icon: MessageCircle,
-                color: "text-violet-400",
-                background: "bg-violet-500/10",
+                color: "text-[#a45b37]",
+                background: "bg-[#a45b37]/10",
                 message: "commented on your post"
             };
         }
@@ -160,14 +160,14 @@ function Notifications() {
     const unreadCount = notifications.filter(item => !item.isRead).length;
 
     return (
-        <div className="min-h-screen bg-[#09090d] text-white">
+        <div className="min-h-screen bg-[#faf7f1] text-[#352b23]">
             <Navbar />
 
             <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
                 <button
                     type="button"
                     onClick={() => navigate(-1)}
-                    className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white"
+                    className="mb-6 inline-flex items-center gap-2 text-sm text-[#796b5d] transition hover:text-[#352b23]"
                 >
                     <ArrowLeft size={17} />
                     Back
@@ -178,18 +178,18 @@ function Notifications() {
                         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
                             Notifications
                         </h1>
-                        <p className="mt-2 text-sm text-zinc-400">
+                        <p className="mt-2 text-sm text-[#796b5d]">
                             Stay up to date with your activity.
                         </p>
                     </div>
 
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-violet-400/15 bg-violet-500/10 text-violet-300">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#c58a68]/15 bg-[#a45b37]/10 text-[#a45b37]">
                         <Bell size={22} />
                     </div>
                 </div>
 
-                <div className="mb-4 flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-                    <p className="text-sm text-zinc-400">
+                <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#e8ded2] pb-4">
+                    <p className="text-sm text-[#796b5d]">
                         {unreadCount} unread
                     </p>
 
@@ -197,7 +197,7 @@ function Notifications() {
                         type="button"
                         onClick={markAllAsRead}
                         disabled={unreadCount === 0 || markingAll}
-                        className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-violet-400/30 hover:bg-violet-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-xs font-medium text-[#66584b] transition hover:border-[#c58a68]/30 hover:bg-[#a45b37]/10 hover:text-[#352b23] disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
                     >
                         <CheckCheck size={16} />
                         {markingAll ? "Updating..." : "Mark all as read"}
@@ -218,29 +218,29 @@ function Notifications() {
                 )}
 
                 {loading ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-zinc-400">
-                        <LoaderCircle size={28} className="animate-spin text-violet-400" />
+                    <div className="flex flex-col items-center justify-center py-20 text-[#796b5d]">
+                        <LoaderCircle size={28} className="animate-spin text-[#a45b37]" />
                         <p className="mt-4 text-sm">Loading notifications...</p>
                     </div>
                 ) : notifications.length === 0 ? (
-                    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] px-6 py-16 text-center">
-                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-300">
+                    <div className="rounded-2xl border border-[#e8ded2] bg-white/[0.02] px-6 py-16 text-center">
+                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#a45b37]/10 text-[#a45b37]">
                             <Bell size={25} />
                         </div>
                         <h2 className="mt-5 text-lg font-semibold">You're all caught up</h2>
-                        <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-400">
+                        <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#796b5d]">
                             When someone likes or comments on your posts, or follows you, you'll see it here.
                         </p>
                         <button
                             type="button"
                             onClick={() => navigate("/")}
-                            className="mt-6 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-semibold transition hover:bg-violet-400"
+                            className="mt-6 rounded-xl bg-[#a45b37] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#b96e49]"
                         >
                             Explore GreyPost
                         </button>
                     </div>
                 ) : (
-                    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+                    <div className="overflow-hidden rounded-2xl border border-[#e8ded2] bg-white/[0.02]">
                         {notifications.map(notification => {
                             const details = getNotificationDetails(notification);
                             const Icon = details.icon;
@@ -253,8 +253,8 @@ function Notifications() {
                                 <div
                                     key={notification._id}
                                     onClick={() => markAsRead(notification._id)}
-                                    className={`flex items-start gap-3 border-b border-white/[0.06] p-4 transition last:border-b-0 hover:bg-white/[0.035] sm:gap-4 sm:p-5 ${
-                                        notification.isRead ? "" : "bg-violet-500/[0.045]"
+                                    className={`flex items-start gap-3 border-b border-[#e8ded2] p-4 transition last:border-b-0 hover:bg-white/[0.035] sm:gap-4 sm:p-5 ${
+                                        notification.isRead ? "" : "bg-[#a45b37]/[0.045]"
                                     }`}
                                 >
                                     <button
@@ -264,7 +264,7 @@ function Notifications() {
                                             openProfile(username);
                                         }}
                                         aria-label={`Open ${displayName}'s profile`}
-                                        className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-zinc-800 text-zinc-400"
+                                        className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#eee5da] text-[#796b5d]"
                                     >
                                         <UserRound size={20} />
                                         {profileImage && (
@@ -278,14 +278,14 @@ function Notifications() {
                                     </button>
 
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-sm leading-6 text-zinc-200">
+                                        <p className="text-sm leading-6 text-[#514438]">
                                             <button
                                                 type="button"
                                                 onClick={event => {
                                                     event.stopPropagation();
                                                     openProfile(username);
                                                 }}
-                                                className="font-semibold text-white hover:text-violet-300"
+                                                className="font-semibold text-white hover:text-[#a45b37]"
                                             >
                                                 {displayName}
                                             </button>{" "}
@@ -293,18 +293,18 @@ function Notifications() {
                                         </p>
 
                                         {notification.post?.content && (
-                                            <p className="mt-1 line-clamp-2 text-sm text-zinc-400">
+                                            <p className="mt-1 line-clamp-2 text-sm text-[#796b5d]">
                                                 {notification.post.content}
                                             </p>
                                         )}
 
                                         {notification.comment?.content && (
-                                            <p className="mt-1 line-clamp-2 text-sm text-zinc-400">
+                                            <p className="mt-1 line-clamp-2 text-sm text-[#796b5d]">
                                                 {notification.comment.content}
                                             </p>
                                         )}
 
-                                        <p className="mt-2 text-xs text-zinc-500">
+                                        <p className="mt-2 text-xs text-[#998777]">
                                             {formatDate(notification.createdAt)}
                                         </p>
                                     </div>
@@ -314,7 +314,7 @@ function Notifications() {
                                     </div>
 
                                     {!notification.isRead && (
-                                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-violet-400" />
+                                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#b96e49]" />
                                     )}
                                 </div>
                             );

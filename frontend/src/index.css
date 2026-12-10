@@ -1,1 +1,68 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 @import "tailwindcss";
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #211A29;
+  background: #FFF8F5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --gp-paper: #FFF8F5;
+  --gp-card: #FFFAF8;
+  --gp-ink: #211A29;
+  --gp-muted: #746878;
+  --gp-line: #EDE1E6;
+  --gp-accent: #75418C;
+  --gp-accent-dark: #492747;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--gp-paper);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #EAE0F4;
+  color: #492747;
+}
+
+.font-serif,
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+#root {
+  min-height: 100vh;
+}

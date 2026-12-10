@@ -146,7 +146,7 @@ function UserProfile() {
 
     if (loading) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-[#0b0b10] text-zinc-300">
+            <main className="flex min-h-screen items-center justify-center bg-white text-[#66584b]">
                 Loading profile...
             </main>
         );
@@ -154,7 +154,7 @@ function UserProfile() {
 
     if (error && !profile) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-[#0b0b10] px-4 text-center text-red-400">
+            <main className="flex min-h-screen items-center justify-center bg-white px-4 text-center text-red-400">
                 {error}
             </main>
         );
@@ -162,7 +162,7 @@ function UserProfile() {
 
     if (!profile?.user || !profile?.currentUser) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-[#0b0b10] text-zinc-300">
+            <main className="flex min-h-screen items-center justify-center bg-white text-[#66584b]">
                 User not found
             </main>
         );
@@ -176,10 +176,10 @@ function UserProfile() {
     const posts = user.posts || [];
 
     return (
-        <main className="min-h-screen overflow-x-hidden bg-[#0b0b10] px-3 py-6 text-white sm:px-6 sm:py-10">
+        <main className="min-h-screen overflow-x-hidden bg-white px-3 py-6 text-[#352b23] sm:px-6 sm:py-10">
             <section className="mx-auto w-full max-w-3xl">
-                <div className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#121218] sm:rounded-3xl">
-                    <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-violet-950 via-[#282044] to-[#15131f] sm:h-56">
+                <div className="overflow-hidden rounded-2xl border border-[#e8ded2] bg-white sm:rounded-3xl">
+                    <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-[#a45b37] via-[#d8bba7] to-[#eee5da] sm:h-56">
                         {coverImage && (
                             <img
                                 src={coverImage}
@@ -202,7 +202,7 @@ function UserProfile() {
 
                     <div className="px-4 pb-6 sm:px-7 sm:pb-8">
                         <div className="-mt-12 flex min-w-0 flex-col gap-4 sm:-mt-16 sm:flex-row sm:items-end sm:justify-between">
-                            <div className="relative z-10 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-[#121218] bg-gradient-to-br from-violet-500 to-fuchsia-600 sm:h-32 sm:w-32">
+                            <div className="relative z-10 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-[#fffdf9] bg-gradient-to-br from-[#b96e49] to-fuchsia-600 sm:h-32 sm:w-32">
                                 {profileImage ? (
                                     <img
                                         src={profileImage}
@@ -224,8 +224,8 @@ function UserProfile() {
                                     disabled={followLoading}
                                     className={`w-full rounded-xl px-5 py-2.5 text-sm font-semibold transition disabled:opacity-50 sm:w-auto ${
                                         following
-                                            ? "border border-white/10 bg-white/[0.06] text-zinc-200 hover:bg-white/10"
-                                            : "bg-violet-500 text-white hover:bg-violet-400"
+                                            ? "border border-white/10 bg-[#f4eee5] text-[#514438] hover:bg-white/10"
+                                            : "bg-[#a45b37] text-white hover:bg-[#b96e49]"
                                     }`}
                                 >
                                     {followLoading
@@ -242,11 +242,11 @@ function UserProfile() {
                                 {user.name || user.username}
                             </h1>
 
-                            <p className="mt-1 break-all text-sm text-zinc-400">
+                            <p className="mt-1 break-all text-sm text-[#796b5d]">
                                 @{user.username}
                             </p>
 
-                            <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-zinc-300">
+                            <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-[#66584b]">
                                 {user.bio || "No bio added yet."}
                             </p>
                         </div>
@@ -256,22 +256,22 @@ function UserProfile() {
                         )}
 
                         <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
-                            <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 sm:p-4">
-                                <FileText size={18} className="mb-2 text-violet-300" />
+                            <div className="min-w-0 rounded-xl border border-[#e8ded2] bg-[#f4eee5] p-3 sm:p-4">
+                                <FileText size={18} className="mb-2 text-[#a45b37]" />
                                 <p className="text-xl font-bold">{posts.length}</p>
-                                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">Posts</p>
+                                <p className="mt-1 text-xs text-[#796b5d] sm:text-sm">Posts</p>
                             </div>
 
-                            <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 sm:p-4">
+                            <div className="min-w-0 rounded-xl border border-[#e8ded2] bg-[#f4eee5] p-3 sm:p-4">
                                 <Users size={18} className="mb-2 text-fuchsia-300" />
                                 <p className="text-xl font-bold">{user.followers?.length || 0}</p>
-                                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">Followers</p>
+                                <p className="mt-1 text-xs text-[#796b5d] sm:text-sm">Followers</p>
                             </div>
 
-                            <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 sm:p-4">
+                            <div className="min-w-0 rounded-xl border border-[#e8ded2] bg-[#f4eee5] p-3 sm:p-4">
                                 <Users size={18} className="mb-2 text-indigo-300" />
                                 <p className="text-xl font-bold">{user.following?.length || 0}</p>
-                                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">Following</p>
+                                <p className="mt-1 text-xs text-[#796b5d] sm:text-sm">Following</p>
                             </div>
                         </div>
                     </div>
@@ -279,7 +279,7 @@ function UserProfile() {
 
                 <div className="mb-5 mt-8">
                     <h2 className="text-xl font-bold">Posts</h2>
-                    <p className="mt-1 text-sm text-zinc-500">
+                    <p className="mt-1 text-sm text-[#998777]">
                         Posts shared by @{user.username}
                     </p>
                 </div>
@@ -303,10 +303,10 @@ function UserProfile() {
                         ))}
                     </div>
                 ) : (
-                    <div className="rounded-2xl border border-dashed border-white/10 bg-[#121218] px-4 py-12 text-center">
-                        <FileText size={30} className="mx-auto text-zinc-500" />
+                    <div className="rounded-2xl border border-dashed border-white/10 bg-white px-4 py-12 text-center">
+                        <FileText size={30} className="mx-auto text-[#998777]" />
                         <p className="mt-4 font-medium">No posts yet</p>
-                        <p className="mt-1 text-sm text-zinc-500">
+                        <p className="mt-1 text-sm text-[#998777]">
                             When @{user.username} shares a post, it will appear here.
                         </p>
                     </div>

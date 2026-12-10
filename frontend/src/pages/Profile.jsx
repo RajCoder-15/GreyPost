@@ -1,26 +1,25 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
     Pencil,
     Trash2,
     UserRound,
-    Users,
     FileText,
     LoaderCircle,
     ArrowUpRight,
     AtSign,
     Camera,
     ImagePlus,
-    X,
-    Check
+    X
 } from "lucide-react";
+import Navbar from "../Components/Navbar";
 import PostCard from "../Components/PostCard";
 
 function Profile() {
     const navigate = useNavigate();
     const profileInputRef = useRef(null);
     const coverInputRef = useRef(null);
+    const editPanelRef = useRef(null);
 
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -36,31 +35,35 @@ function Profile() {
     const [selectedProfileFile, setSelectedProfileFile] = useState(null);
     const [selectedCoverFile, setSelectedCoverFile] = useState(null);
 
+    async function loadProfile() {
+        const authResponse = await fetch("http://localhost:3000/me", {
+            credentials: "include"
+        });
+
+        if (!authResponse.ok) {
+            navigate("/login");
+            return null;
+        }
+
+        const response = await fetch("http://localhost:3000/profile", {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to load your profile.");
+        }
+
+        return response.json();
+    }
+
     useEffect(() => {
         let isMounted = true;
 
-        async function fetchProfile() {
+        async function init() {
             try {
-                const authResponse = await fetch("http://localhost:3000/me", {
-                    credentials: "include"
-                });
+                const data = await loadProfile();
 
-                if (!authResponse.ok) {
-                    navigate("/login");
-                    return;
-                }
-
-                const response = await fetch("http://localhost:3000/profile", {
-                    credentials: "include"
-                });
-
-                if (!response.ok) {
-                    throw new Error("Failed to load your profile.");
-                }
-
-                const data = await response.json();
-
-                if (isMounted) {
+                if (isMounted && data) {
                     setProfile(data);
                 }
             } catch (err) {
@@ -74,12 +77,23 @@ function Profile() {
             }
         }
 
-        fetchProfile();
+        init();
 
         return () => {
             isMounted = false;
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [navigate]);
+
+    // called by the Navbar "Write" modal after a new post is created
+    async function refreshProfile() {
+        try {
+            const data = await loadProfile();
+            if (data) setProfile(data);
+        } catch (err) {
+            console.error(err);
+        }
+    }
 
     useEffect(() => {
         return () => {
@@ -253,10 +267,13 @@ function Profile() {
         setEditingPost(post);
         setEditCaption(post.content || "");
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        // wait for the edit panel to render, then bring it into view
+        setTimeout(() => {
+            editPanelRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 50);
     }
 
     async function updatePost(event) {
@@ -310,10 +327,10 @@ function Profile() {
 
     if (loading) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-[#0b0b10] px-4 text-white">
+            <main className="flex min-h-screen items-center justify-center bg-[#FFF8F5] px-4 text-[#211A29]">
                 <div className="flex flex-col items-center gap-4">
-                    <LoaderCircle size={36} className="animate-spin text-violet-400" />
-                    <p className="text-sm text-zinc-400">Loading your profile...</p>
+                    <LoaderCircle size={34} className="animate-spin text-[#6B2FA0]" />
+                    <p className="text-sm text-[#746878]">Loading your profile...</p>
                 </div>
             </main>
         );
@@ -321,17 +338,17 @@ function Profile() {
 
     if (error || !profile?.user) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-[#0b0b10] px-4 text-white">
-                <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#121218] p-6 text-center sm:p-8">
+            <main className="flex min-h-screen items-center justify-center bg-[#FFF8F5] px-4 text-[#211A29]">
+                <div className="w-full max-w-md rounded-[22px] border border-[#EADDE7] bg-white p-6 text-center sm:p-8">
                     <UserRound size={30} className="mx-auto mb-4 text-red-400" />
-                    <h2 className="text-xl font-semibold">Profile unavailable</h2>
-                    <p className="mt-2 break-words text-sm text-zinc-400">
+                    <h2 className="font-serif text-2xl font-bold">Profile unavailable</h2>
+                    <p className="mt-2 break-words text-sm text-[#746878]">
                         {error || "We couldn't find your profile."}
                     </p>
                     <button
                         type="button"
                         onClick={() => navigate("/")}
-                        className="mt-6 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-400"
+                        className="mt-6 rounded-full bg-[#4A2650] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#623468]"
                     >
                         Go to Home
                     </button>
@@ -342,55 +359,56 @@ function Profile() {
 
     const user = profile.user;
     const posts = user.posts || [];
-    const currentUserId = profile.currentUser?._id || profile.currentUser?.userid || "";
+    // this is the logged-in user's own profile, so fall back to user._id
+    const currentUserId =
+        profile.currentUser?._id || profile.currentUser?.userid || user._id || "";
     const followersCount = user.followers?.length || 0;
     const followingCount = user.following?.length || 0;
     const profileImage = getImageUrl(user.profilepic);
     const coverImage = getImageUrl(user.coverpic);
+    const hasPendingUpload = selectedProfileFile || selectedCoverFile;
 
     return (
-        <main className="relative min-h-screen overflow-x-clip bg-[#0b0b10] px-3 py-6 text-white sm:px-6 sm:py-10">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-full -translate-x-1/2 rounded-full bg-violet-600/[0.08] blur-[100px]" />
+        <div className="min-h-screen bg-[#FFF8F5] text-[#211A29]">
+            <Navbar onPostCreated={refreshProfile} />
 
-            <div className="relative mx-auto w-full min-w-0 max-w-4xl">
-                <section className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#121218] shadow-2xl shadow-black/20 sm:rounded-3xl">
-                    <div className="relative h-36 overflow-hidden bg-gradient-to-br from-violet-950 via-[#282044] to-[#15131f] sm:h-52">
-                        {coverImage && (
-                            <img
-                                src={coverImage}
-                                alt="Profile cover"
-                                className="absolute inset-0 h-full w-full object-cover"
-                            />
-                        )}
-
-                        <div className="absolute inset-0 bg-black/10" />
-
-                        <div className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-full border border-white/10 bg-black/35 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:left-7 sm:top-6">
-                            Your space on GreyPost
-                        </div>
-
-                        <button
-                            type="button"
-                            onClick={() => coverInputRef.current?.click()}
-                            className="absolute bottom-3 right-3 flex items-center gap-2 rounded-xl border border-white/15 bg-black/55 px-3 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-black/75 sm:bottom-5 sm:right-5 sm:px-4 sm:text-sm"
-                        >
-                            <ImagePlus size={16} />
-                            Change cover
-                        </button>
-
-                        <input
-                            ref={coverInputRef}
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            onChange={(event) => handleImageSelection(event, "cover")}
+            <main className="mx-auto max-w-[1440px] px-5 pb-16 pt-6 sm:px-8 lg:px-12">
+                {/* ---------------- Cover ---------------- */}
+                <section className="relative h-44 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#5D3169] via-[#76517C] to-[#B79ACB] sm:h-56 lg:h-64">
+                    {(previewCover || coverImage) && (
+                        <img
+                            src={previewCover || coverImage}
+                            alt="Profile cover"
+                            className="absolute inset-0 h-full w-full object-cover"
                         />
-                    </div>
+                    )}
 
-                    <div className="w-full min-w-0 px-3 pb-5 sm:px-8 sm:pb-8">
-                        <div className="-mt-12 flex min-w-0 flex-col items-start gap-4 sm:-mt-16 sm:flex-row sm:items-end sm:justify-between">
-                            <div className="relative h-24 w-24 shrink-0 rounded-full border-4 border-[#121218] bg-gradient-to-br from-violet-500 to-fuchsia-600 p-[3px] shadow-xl shadow-violet-950/30 sm:h-32 sm:w-32">
-                                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#1b1b25]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+
+                    <button
+                        type="button"
+                        onClick={() => coverInputRef.current?.click()}
+                        className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-[#3E2147] shadow-md backdrop-blur transition hover:bg-white sm:text-sm"
+                    >
+                        <ImagePlus size={16} />
+                        Change cover
+                    </button>
+
+                    <input
+                        ref={coverInputRef}
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(event) => handleImageSelection(event, "cover")}
+                    />
+                </section>
+
+                <div className="grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
+                    {/* ---------------- Sidebar ---------------- */}
+                    <aside className="-mt-14 min-w-0 px-0 sm:-mt-16 lg:sticky lg:top-24 lg:self-start">
+                        <div className="rounded-[22px] border border-[#EADDE7] bg-white p-6 shadow-[0_6px_20px_rgba(73,39,71,0.06)]">
+                            <div className="relative h-28 w-28 shrink-0 rounded-full border-4 border-white bg-[#F2E5F0] shadow-md">
+                                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full">
                                     {previewProfile || profileImage ? (
                                         <img
                                             src={previewProfile || profileImage}
@@ -398,7 +416,7 @@ function Profile() {
                                             className="h-full w-full object-cover"
                                         />
                                     ) : (
-                                        <UserRound size={42} className="text-violet-200 sm:h-12 sm:w-12" />
+                                        <UserRound size={44} className="text-[#76517C]" />
                                     )}
                                 </div>
 
@@ -407,9 +425,9 @@ function Profile() {
                                     onClick={() => profileInputRef.current?.click()}
                                     aria-label="Change profile picture"
                                     title="Change profile picture"
-                                    className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-[#121218] bg-violet-500 text-white transition hover:bg-violet-400"
+                                    className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-white bg-[#4A2650] text-white transition hover:bg-[#623468]"
                                 >
-                                    <Camera size={16} />
+                                    <Camera size={15} />
                                 </button>
 
                                 <input
@@ -421,258 +439,267 @@ function Profile() {
                                 />
                             </div>
 
+                            <div className="mt-4 min-w-0">
+                                <h1 className="break-words font-serif text-[28px] font-bold leading-tight tracking-tight">
+                                    {user.name || user.username || "User"}
+                                </h1>
+                                <p className="mt-1 flex min-w-0 items-start gap-1.5 text-sm text-[#746878]">
+                                    <AtSign size={14} className="mt-0.5 shrink-0" />
+                                    <span className="break-all">{user.username || "username"}</span>
+                                </p>
+                            </div>
+
+                            <p className="mt-4 whitespace-pre-wrap break-words text-[14px] leading-6 text-[#5E5262] [overflow-wrap:anywhere]">
+                                {user.bio || "No bio added yet. Tell people a little about yourself."}
+                            </p>
+
                             <button
                                 type="button"
                                 onClick={() => navigate("/edit-profile")}
-                                className="flex w-full items-center justify-center gap-2 rounded-xl border border-violet-400/30 bg-violet-500/10 px-4 py-2.5 text-sm font-semibold text-violet-200 transition hover:border-violet-300/50 hover:bg-violet-500/20 sm:w-auto"
+                                className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#4A2650] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#623468]"
                             >
                                 <Pencil size={15} />
-                                Edit Profile
+                                Edit profile
                             </button>
-                        </div>
 
-                        {uploadError && (
-                            <div className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] p-3 text-sm text-red-300">
-                                <p>{uploadError}</p>
-                                <button type="button" onClick={() => setUploadError("")} aria-label="Dismiss error">
-                                    <X size={16} />
-                                </button>
-                            </div>
-                        )}
-
-                        {(selectedProfileFile || selectedCoverFile) && (
-                            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-violet-400/20 bg-violet-500/[0.06] p-3">
-                                <p className="min-w-0 flex-1 text-sm text-zinc-300">
-                                    {selectedProfileFile && selectedCoverFile
-                                        ? "Profile picture and cover selected"
-                                        : selectedProfileFile
-                                            ? "New profile picture selected"
-                                            : "New cover image selected"}
-                                </p>
-
-                                {selectedProfileFile && (
-                                    <button
-                                        type="button"
-                                        onClick={() => uploadImage("profile")}
-                                        disabled={!!uploadingType}
-                                        className="rounded-lg bg-violet-500 px-3 py-2 text-xs font-semibold text-white hover:bg-violet-400 disabled:opacity-50"
-                                    >
-                                        {uploadingType === "profile" ? "Uploading..." : "Save picture"}
-                                    </button>
-                                )}
-
-                                {selectedCoverFile && (
-                                    <button
-                                        type="button"
-                                        onClick={() => uploadImage("cover")}
-                                        disabled={!!uploadingType}
-                                        className="rounded-lg bg-violet-500 px-3 py-2 text-xs font-semibold text-white hover:bg-violet-400 disabled:opacity-50"
-                                    >
-                                        {uploadingType === "cover" ? "Uploading..." : "Save cover"}
-                                    </button>
-                                )}
+                            <div className="mt-5 grid grid-cols-3 divide-x divide-[#EADDE7] rounded-2xl bg-[#FAF0F1] py-3 text-center">
+                                <div className="px-2">
+                                    <p className="text-xl font-bold tabular-nums">{posts.length}</p>
+                                    <p className="mt-0.5 text-xs text-[#746878]">Posts</p>
+                                </div>
 
                                 <button
                                     type="button"
-                                    onClick={() => {
-                                        cancelImageSelection("profile");
-                                        cancelImageSelection("cover");
-                                    }}
-                                    disabled={!!uploadingType}
-                                    className="rounded-lg border border-white/10 p-2 text-zinc-400 hover:bg-white/[0.05] disabled:opacity-50"
-                                    aria-label="Cancel selected images"
+                                    onClick={() => navigate("/profile/followers")}
+                                    className="px-2 transition hover:text-[#6B2FA0]"
                                 >
-                                    <X size={16} />
+                                    <p className="text-xl font-bold tabular-nums">{followersCount}</p>
+                                    <p className="mt-0.5 text-xs text-[#746878]">Followers</p>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/profile/following")}
+                                    className="px-2 transition hover:text-[#6B2FA0]"
+                                >
+                                    <p className="text-xl font-bold tabular-nums">{followingCount}</p>
+                                    <p className="mt-0.5 text-xs text-[#746878]">Following</p>
                                 </button>
                             </div>
-                        )}
 
-                        <div className="mt-5 min-w-0">
-                            <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">
-                                {user.name || user.username || "User"}
-                            </h1>
-                            <p className="mt-1 flex min-w-0 items-start gap-1.5 text-sm text-zinc-400">
-                                <AtSign size={14} className="mt-0.5 shrink-0" />
-                                <span className="break-all">{user.username || "username"}</span>
-                            </p>
-                        </div>
-
-                        <div className="mt-6 grid min-w-0 grid-cols-3 gap-2 sm:mt-7 sm:gap-3">
-                            <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2.5 sm:rounded-2xl sm:p-4">
-                                <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/10 text-violet-300 sm:h-8 sm:w-8">
-                                    <FileText size={16} />
+                            {uploadError && (
+                                <div
+                                    role="alert"
+                                    className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                                >
+                                    <p>{uploadError}</p>
+                                    <button
+                                        type="button"
+                                        onClick={() => setUploadError("")}
+                                        aria-label="Dismiss error"
+                                    >
+                                        <X size={16} />
+                                    </button>
                                 </div>
-                                <p className="text-lg font-bold tabular-nums sm:text-2xl">{posts.length}</p>
-                                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">Posts</p>
-                            </div>
+                            )}
 
-                            <button
-                                type="button"
-                                onClick={() => navigate("/profile/followers")}
-                                className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2.5 text-left transition hover:border-violet-400/30 hover:bg-violet-500/[0.06] sm:rounded-2xl sm:p-4"
-                            >
-                                <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-fuchsia-500/10 text-fuchsia-300 sm:h-8 sm:w-8">
-                                    <Users size={16} />
+                            {hasPendingUpload && (
+                                <div className="mt-4 rounded-xl border border-[#E3D4EA] bg-[#F5ECF8] p-3">
+                                    <p className="text-sm text-[#5B3A78]">
+                                        {selectedProfileFile && selectedCoverFile
+                                            ? "Profile picture and cover selected"
+                                            : selectedProfileFile
+                                                ? "New profile picture selected"
+                                                : "New cover image selected"}
+                                    </p>
+
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                        {selectedProfileFile && (
+                                            <button
+                                                type="button"
+                                                onClick={() => uploadImage("profile")}
+                                                disabled={!!uploadingType}
+                                                className="rounded-full bg-[#4A2650] px-4 py-2 text-xs font-semibold text-white hover:bg-[#623468] disabled:opacity-50"
+                                            >
+                                                {uploadingType === "profile" ? "Uploading..." : "Save picture"}
+                                            </button>
+                                        )}
+
+                                        {selectedCoverFile && (
+                                            <button
+                                                type="button"
+                                                onClick={() => uploadImage("cover")}
+                                                disabled={!!uploadingType}
+                                                className="rounded-full bg-[#4A2650] px-4 py-2 text-xs font-semibold text-white hover:bg-[#623468] disabled:opacity-50"
+                                            >
+                                                {uploadingType === "cover" ? "Uploading..." : "Save cover"}
+                                            </button>
+                                        )}
+
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                cancelImageSelection("profile");
+                                                cancelImageSelection("cover");
+                                            }}
+                                            disabled={!!uploadingType}
+                                            className="rounded-full border border-[#D8C8DB] px-4 py-2 text-xs font-semibold text-[#5B3A78] hover:bg-white disabled:opacity-50"
+                                        >
+                                            Cancel
+                                        </button>
+                                    </div>
                                 </div>
-                                <p className="text-lg font-bold tabular-nums sm:text-2xl">{followersCount}</p>
-                                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">Followers</p>
-                            </button>
+                            )}
+                        </div>
+                    </aside>
 
-                            <button
-                                type="button"
-                                onClick={() => navigate("/profile/following")}
-                                className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-2.5 text-left transition hover:border-violet-400/30 hover:bg-violet-500/[0.06] sm:rounded-2xl sm:p-4"
+                    {/* ---------------- Posts ---------------- */}
+                    <section className="min-w-0 pt-2 lg:pt-6">
+                        <div className="mb-5 flex items-center justify-between gap-4">
+                            <h2 className="font-sans text-[24px] font-bold tracking-tight sm:text-[26px]">
+                                Your stories
+                            </h2>
+
+                            <span className="shrink-0 rounded-full bg-[#F0E4F5] px-4 py-2 text-[13px] font-semibold text-[#6B3F8A]">
+                                {posts.length} {posts.length === 1 ? "story" : "stories"}
+                            </span>
+                        </div>
+
+                        {editingPost && (
+                            <form
+                                ref={editPanelRef}
+                                onSubmit={updatePost}
+                                className="mb-6 w-full overflow-hidden rounded-[22px] border border-[#E3D4EA] bg-white p-5 shadow-[0_6px_20px_rgba(73,39,71,0.06)] sm:p-6"
                             >
-                                <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-300 sm:h-8 sm:w-8">
-                                    <Users size={16} />
+                                <div className="mb-4 flex items-center gap-3">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F0E4F5] text-[#6B2FA0]">
+                                        <Pencil size={18} />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <h3 className="font-serif text-xl font-bold">Edit your story</h3>
+                                        <p className="mt-0.5 truncate text-xs text-[#746878]">
+                                            {editingPost.title || "Untitled article"}
+                                        </p>
+                                    </div>
                                 </div>
-                                <p className="text-lg font-bold tabular-nums sm:text-2xl">{followingCount}</p>
-                                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">Following</p>
-                            </button>
-                        </div>
 
-                        <div className="mt-5 min-w-0 rounded-xl border border-white/[0.07] bg-black/10 p-3.5 sm:rounded-2xl sm:p-5">
-                            <div className="mb-2 flex items-center gap-2">
-                                <div className="h-5 w-1 rounded-full bg-violet-400" />
-                                <h2 className="text-sm font-semibold text-zinc-200">About</h2>
-                            </div>
-                            <p className="whitespace-pre-wrap break-words text-sm leading-6 text-zinc-400 [overflow-wrap:anywhere]">
-                                {user.bio || "No bio added yet. Tell people a little about yourself."}
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <div className="mb-5 mt-8 flex min-w-0 items-end justify-between gap-3 sm:mt-10">
-                    <div>
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-violet-400">
-                            Your activity
-                        </p>
-                        <h2 className="text-2xl font-bold tracking-tight">Your Posts</h2>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-400">
-                        {posts.length} {posts.length === 1 ? "post" : "posts"}
-                    </span>
-                </div>
-
-                {editingPost && (
-                    <form
-                        onSubmit={updatePost}
-                        className="mb-6 w-full overflow-hidden rounded-2xl border border-violet-400/20 bg-[#121218] p-3.5 sm:p-6"
-                    >
-                        <div className="mb-4 flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-300">
-                                <Pencil size={18} />
-                            </div>
-                            <div>
-                                <h3 className="font-semibold">Edit your post</h3>
-                                <p className="mt-0.5 text-xs text-zinc-500">Update your caption below.</p>
-                            </div>
-                        </div>
-
-                        <textarea
-                            value={editCaption}
-                            onChange={(event) => setEditCaption(event.target.value)}
-                            maxLength={2000}
-                            rows={4}
-                            placeholder="What's on your mind?"
-                            className="w-full resize-y rounded-xl border border-white/10 bg-[#0b0b10] p-3 text-sm leading-6 text-white outline-none placeholder:text-zinc-600 focus:border-violet-400/60 sm:p-4"
-                        />
-
-                        <div className="mt-2 text-right text-xs text-zinc-500">
-                            {editCaption.length}/2000
-                        </div>
-
-                        <div className="mt-4 flex flex-wrap gap-3">
-                            <button
-                                type="submit"
-                                disabled={saving}
-                                className="rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-400 disabled:opacity-50"
-                            >
-                                {saving ? "Saving..." : "Save Changes"}
-                            </button>
-                            <button
-                                type="button"
-                                disabled={saving}
-                                onClick={() => {
-                                    setEditingPost(null);
-                                    setEditCaption("");
-                                }}
-                                className="rounded-xl border border-white/10 px-5 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.05] disabled:opacity-50"
-                            >
-                                Cancel
-                            </button>
-                        </div>
-                    </form>
-                )}
-
-                {posts.length === 0 ? (
-                    <div className="relative w-full overflow-hidden rounded-2xl border border-dashed border-white/10 bg-[#121218] px-4 py-12 text-center sm:rounded-3xl sm:py-16">
-                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-400/15 bg-violet-500/10 text-violet-300">
-                            <FileText size={28} />
-                        </div>
-                        <h3 className="mt-5 text-lg font-semibold">No posts yet</h3>
-                        <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-400">
-                            Your posts will appear here when you share something with the community.
-                        </p>
-                        <button
-                            type="button"
-                            onClick={() => navigate("/")}
-                            className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-400"
-                        >
-                            Explore GreyPost
-                            <ArrowUpRight size={16} />
-                        </button>
-                    </div>
-                ) : (
-                    <div className="w-full space-y-5">
-                        {posts.map((post) => (
-                            <div key={post._id} className="relative w-full min-w-0">
-                                <PostCard
-                                    postId={post._id}
-                                    username={post.user?.username || user.username || user.name || "Unknown User"}
-                                    userId={post.user?._id || user._id}
-                                    currentUserId={currentUserId}
-                                    image={post.image ? `http://localhost:3000${post.image}` : ""}
-                                    caption={post.content || ""}
-                                    likes={post.likes || []}
-                                    isFollowing={false}
+                                <textarea
+                                    value={editCaption}
+                                    onChange={(event) => setEditCaption(event.target.value)}
+                                    maxLength={2000}
+                                    rows={4}
+                                    placeholder="What's on your mind?"
+                                    className="w-full resize-y rounded-xl border border-[#E5D9E8] bg-white p-3 text-sm leading-6 outline-none placeholder:text-[#A99AAD] focus:border-[#80518A] sm:p-4"
                                 />
 
-                                <button
-                                    type="button"
-                                    onClick={() => startEdit(post)}
-                                    aria-label="Edit post"
-                                    title="Edit post"
-                                    className="absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#1a1922] text-zinc-300 hover:border-violet-400/40 hover:bg-violet-500/15 hover:text-violet-300 sm:right-4 sm:top-4"
-                                >
-                                    <Pencil size={16} />
-                                </button>
+                                <div className="mt-2 text-right text-xs text-[#897A8D]">
+                                    {editCaption.length}/2000
+                                </div>
 
+                                <div className="mt-4 flex flex-wrap gap-3">
+                                    <button
+                                        type="submit"
+                                        disabled={saving}
+                                        className="rounded-full bg-[#4A2650] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#623468] disabled:opacity-50"
+                                    >
+                                        {saving ? "Saving..." : "Save changes"}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={saving}
+                                        onClick={() => {
+                                            setEditingPost(null);
+                                            setEditCaption("");
+                                        }}
+                                        className="rounded-full border border-[#D8C8DB] px-6 py-2.5 text-sm font-semibold text-[#5B3A78] hover:bg-[#F5ECF8] disabled:opacity-50"
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        )}
+
+                        {posts.length === 0 ? (
+                            <div className="rounded-[22px] border border-dashed border-[#DCCBDD] bg-[#FAF0F1] px-4 py-16 text-center">
+                                <FileText className="mx-auto text-[#A17AA2]" size={30} />
+                                <h3 className="mt-4 font-serif text-2xl text-[#49374D]">
+                                    No stories yet
+                                </h3>
+                                <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#897A8D]">
+                                    Stories you share with the community will appear here.
+                                </p>
                                 <button
                                     type="button"
-                                    onClick={() => deletePost(post._id)}
-                                    disabled={deletingPostId === post._id}
-                                    aria-label="Delete post"
-                                    title="Delete post"
-                                    className="absolute bottom-2 right-2 z-20 flex h-8 w-8 items-center justify-center rounded-lg border border-red-500/20 bg-[#1a1922] text-red-400 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50 sm:bottom-4 sm:right-4"
+                                    onClick={() => navigate("/")}
+                                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#4A2650] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#623468]"
                                 >
-                                    {deletingPostId === post._id ? (
-                                        <LoaderCircle size={16} className="animate-spin" />
-                                    ) : (
-                                        <Trash2 size={16} />
-                                    )}
+                                    Explore GreyPost
+                                    <ArrowUpRight size={16} />
                                 </button>
                             </div>
-                        ))}
-                    </div>
-                )}
+                        ) : (
+                            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                                {posts.map((post) => (
+                                    <div
+                                        key={post._id}
+                                        className="flex h-full min-w-0 flex-col gap-2"
+                                    >
+                                        <div className="min-h-0 flex-1">
+                                            <PostCard
+                                                postId={post._id}
+                                                title={post.title}
+                                                category={post.category}
+                                                date={post.date}
+                                                username={
+                                                    post.user?.username ||
+                                                    user.username ||
+                                                    user.name ||
+                                                    "Unknown User"
+                                                }
+                                                userId={post.user?._id || user._id}
+                                                currentUserId={currentUserId}
+                                                profilepic={post.user?.profilepic || user.profilepic}
+                                                image={getImageUrl(post.image)}
+                                                caption={post.content || ""}
+                                                likes={post.likes || []}
+                                                isFollowing={false}
+                                                variant="default"
+                                            />
+                                        </div>
 
-                <footer className="break-words py-8 pt-10 text-center text-xs text-zinc-600">
-                    Made for your thoughts. Made for GreyPost.
-                </footer>
-            </div>
-        </main>
+                                        {/* Edit / delete live under the card so they never cover its buttons */}
+                                        <div className="flex items-center justify-end gap-2 px-1">
+                                            <button
+                                                type="button"
+                                                onClick={() => startEdit(post)}
+                                                className="flex h-9 items-center gap-1.5 rounded-full border border-[#D8C8DB] bg-white px-4 text-xs font-semibold text-[#5B3A78] transition hover:bg-[#F5ECF8]"
+                                            >
+                                                <Pencil size={14} />
+                                                Edit
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => deletePost(post._id)}
+                                                disabled={deletingPostId === post._id}
+                                                className="flex h-9 items-center gap-1.5 rounded-full border border-red-200 bg-white px-4 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                                            >
+                                                {deletingPostId === post._id ? (
+                                                    <LoaderCircle size={14} className="animate-spin" />
+                                                ) : (
+                                                    <Trash2 size={14} />
+                                                )}
+                                                Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </section>
+                </div>
+            </main>
+        </div>
     );
 }
 
