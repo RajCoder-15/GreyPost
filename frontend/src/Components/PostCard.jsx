@@ -4,10 +4,10 @@ import {
   MessageCircle,
   UserPlus,
   UserCheck,
-  Bookmark,
   Crown,
   Send,
   Trash2,
+  Pencil,
   LoaderCircle,
   UserRound,
   BookOpen,
@@ -28,7 +28,10 @@ function PostCard({
   caption,
   likes: initialLikes = [],
   isFollowing: initialFollowing,
-  variant = "default"
+  variant = "default",
+  onEdit,
+  onDelete,
+  deleting = false
 }) {
   const navigate = useNavigate();
 
@@ -36,7 +39,6 @@ function PostCard({
   const [likeLoading, setLikeLoading] = useState(false);
   const [likesCount, setLikesCount] = useState(initialLikes.length);
   const [following, setFollowing] = useState(initialFollowing);
-  const [saved, setSaved] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState([]);
   const [commentText, setCommentText] = useState("");
@@ -373,9 +375,49 @@ function PostCard({
     dark ? "text-white/85 hover:bg-white/10" : "text-[#3A2D3F] hover:bg-black/5"
   }`;
 
-  function actions({ withBookmark = true } = {}) {
+  function actions() {
     return (
       <div className="flex shrink-0 items-center">
+        {(onEdit || onDelete) && (
+          <>
+            {onEdit && (
+              <button
+                type="button"
+                onClick={onEdit}
+                aria-label="Edit story"
+                title="Edit"
+                className={iconButton}
+              >
+                <Pencil size={16} />
+              </button>
+            )}
+
+            {onDelete && (
+              <button
+                type="button"
+                onClick={onDelete}
+                disabled={deleting}
+                aria-label="Delete story"
+                title="Delete"
+                className={`${iconButton} hover:!text-red-600 disabled:opacity-50`}
+              >
+                {deleting ? (
+                  <LoaderCircle size={16} className="animate-spin" />
+                ) : (
+                  <Trash2 size={16} />
+                )}
+              </button>
+            )}
+
+            <span
+              aria-hidden="true"
+              className={`mx-1.5 h-4 w-px ${
+                dark ? "bg-white/25" : "bg-black/10"
+              }`}
+            />
+          </>
+        )}
+
         <button
           type="button"
           onClick={toggleLike}
@@ -411,26 +453,15 @@ function PostCard({
             {following ? <UserCheck size={17} /> : <UserPlus size={17} />}
           </button>
         )}
-
-        {withBookmark && (
-          <button
-            type="button"
-            onClick={() => setSaved(previous => !previous)}
-            aria-label={saved ? "Remove bookmark" : "Save story"}
-            className={iconButton}
-          >
-            <Bookmark size={19} fill={saved ? "currentColor" : "none"} />
-          </button>
-        )}
       </div>
     );
   }
 
-  function footer(options) {
+  function footer() {
     return (
       <div className="mt-auto flex items-center justify-between gap-2 pt-4">
         {author}
-        {actions(options)}
+        {actions()}
       </div>
     );
   }
@@ -500,7 +531,7 @@ function PostCard({
               <div className="mt-5">{titleElement}</div>
               <div className="mt-3 max-w-[330px]">{captionElement}</div>
 
-              {footer({ withBookmark: false })}
+              {footer()}
             </div>
           </>
         )}

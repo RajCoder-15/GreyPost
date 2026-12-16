@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
     Pencil,
-    Trash2,
     UserRound,
     FileText,
     LoaderCircle,
@@ -14,6 +13,8 @@ import {
 } from "lucide-react";
 import Navbar from "../Components/Navbar";
 import PostCard from "../Components/PostCard";
+
+const themeBg = { backgroundColor: "var(--gp-bg, #F8EDEA)" };
 
 function Profile() {
     const navigate = useNavigate();
@@ -327,7 +328,10 @@ function Profile() {
 
     if (loading) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-[#FFF8F5] px-4 text-[#211A29]">
+            <main
+                className="flex min-h-screen items-center justify-center px-4 text-[#211A29]"
+                style={themeBg}
+            >
                 <div className="flex flex-col items-center gap-4">
                     <LoaderCircle size={34} className="animate-spin text-[#6B2FA0]" />
                     <p className="text-sm text-[#746878]">Loading your profile...</p>
@@ -338,7 +342,10 @@ function Profile() {
 
     if (error || !profile?.user) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-[#FFF8F5] px-4 text-[#211A29]">
+            <main
+                className="flex min-h-screen items-center justify-center px-4 text-[#211A29]"
+                style={themeBg}
+            >
                 <div className="w-full max-w-md rounded-[22px] border border-[#EADDE7] bg-white p-6 text-center sm:p-8">
                     <UserRound size={30} className="mx-auto mb-4 text-red-400" />
                     <h2 className="font-serif text-2xl font-bold">Profile unavailable</h2>
@@ -369,7 +376,10 @@ function Profile() {
     const hasPendingUpload = selectedProfileFile || selectedCoverFile;
 
     return (
-        <div className="min-h-screen bg-[#FFF8F5] text-[#211A29]">
+        <div
+            className="min-h-screen text-[#211A29] transition-colors duration-300"
+            style={themeBg}
+        >
             <Navbar onPostCreated={refreshProfile} />
 
             <main className="mx-auto max-w-[1440px] px-5 pb-16 pt-6 sm:px-8 lg:px-12">
@@ -403,9 +413,9 @@ function Profile() {
                     />
                 </section>
 
-                <div className="grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
+                <div className="mt-6 grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
                     {/* ---------------- Sidebar ---------------- */}
-                    <aside className="-mt-14 min-w-0 px-0 sm:-mt-16 lg:sticky lg:top-24 lg:self-start">
+                    <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
                         <div className="rounded-[22px] border border-[#EADDE7] bg-white p-6 shadow-[0_6px_20px_rgba(73,39,71,0.06)]">
                             <div className="relative h-28 w-28 shrink-0 rounded-full border-4 border-white bg-[#F2E5F0] shadow-md">
                                 <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full">
@@ -554,7 +564,7 @@ function Profile() {
                     </aside>
 
                     {/* ---------------- Posts ---------------- */}
-                    <section className="min-w-0 pt-2 lg:pt-6">
+                    <section className="min-w-0">
                         <div className="mb-5 flex items-center justify-between gap-4">
                             <h2 className="font-sans text-[24px] font-bold tracking-tight sm:text-[26px]">
                                 Your stories
@@ -642,56 +652,31 @@ function Profile() {
                                 {posts.map((post) => (
                                     <div
                                         key={post._id}
-                                        className="flex h-full min-w-0 flex-col gap-2"
+                                        className="flex h-full min-w-0 flex-col"
                                     >
-                                        <div className="min-h-0 flex-1">
-                                            <PostCard
-                                                postId={post._id}
-                                                title={post.title}
-                                                category={post.category}
-                                                date={post.date}
-                                                username={
-                                                    post.user?.username ||
-                                                    user.username ||
-                                                    user.name ||
-                                                    "Unknown User"
-                                                }
-                                                userId={post.user?._id || user._id}
-                                                currentUserId={currentUserId}
-                                                profilepic={post.user?.profilepic || user.profilepic}
-                                                image={getImageUrl(post.image)}
-                                                caption={post.content || ""}
-                                                likes={post.likes || []}
-                                                isFollowing={false}
-                                                variant="default"
-                                            />
-                                        </div>
-
-                                        {/* Edit / delete live under the card so they never cover its buttons */}
-                                        <div className="flex items-center justify-end gap-2 px-1">
-                                            <button
-                                                type="button"
-                                                onClick={() => startEdit(post)}
-                                                className="flex h-9 items-center gap-1.5 rounded-full border border-[#D8C8DB] bg-white px-4 text-xs font-semibold text-[#5B3A78] transition hover:bg-[#F5ECF8]"
-                                            >
-                                                <Pencil size={14} />
-                                                Edit
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                onClick={() => deletePost(post._id)}
-                                                disabled={deletingPostId === post._id}
-                                                className="flex h-9 items-center gap-1.5 rounded-full border border-red-200 bg-white px-4 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
-                                            >
-                                                {deletingPostId === post._id ? (
-                                                    <LoaderCircle size={14} className="animate-spin" />
-                                                ) : (
-                                                    <Trash2 size={14} />
-                                                )}
-                                                Delete
-                                            </button>
-                                        </div>
+                                        <PostCard
+                                            postId={post._id}
+                                            title={post.title}
+                                            category={post.category}
+                                            date={post.date}
+                                            username={
+                                                post.user?.username ||
+                                                user.username ||
+                                                user.name ||
+                                                "Unknown User"
+                                            }
+                                            userId={post.user?._id || user._id}
+                                            currentUserId={currentUserId}
+                                            profilepic={post.user?.profilepic || user.profilepic}
+                                            image={getImageUrl(post.image)}
+                                            caption={post.content || ""}
+                                            likes={post.likes || []}
+                                            isFollowing={false}
+                                            variant="default"
+                                            onEdit={() => startEdit(post)}
+                                            onDelete={() => deletePost(post._id)}
+                                            deleting={deletingPostId === post._id}
+                                        />
                                     </div>
                                 ))}
                             </div>
