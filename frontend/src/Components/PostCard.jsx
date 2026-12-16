@@ -235,9 +235,7 @@ function PostCard({
     }
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  Design tokens                                                      */
-  /* ------------------------------------------------------------------ */
+
 
   const dark = variant === "featured" || variant === "personal";
   const authorImage = getImageUrl(profilepic);
@@ -253,7 +251,7 @@ function PostCard({
       "border border-[#EBE0DB] bg-gradient-to-b from-[#F7F1EC] to-[#FAF1EE] text-[#241B2B]",
     lifestyle:
       "border border-[#E3D4EA] bg-gradient-to-br from-[#F1E6F4] to-[#E8DBEE] text-[#241B2B]",
-    // the soft ring in the page colour creates the "notch" cut into the featured card
+
     developer:
       "border border-[#F3E0D1] bg-gradient-to-b from-[#FDF0E5] to-[#FBEADD] text-[#241B2B] xl:shadow-[0_0_0_12px_#FFF8F5]",
     personal:
@@ -298,27 +296,16 @@ function PostCard({
     )
   );
 
-  /* ------------------------------------------------------------------ */
-  /*  Reusable pieces                                                    */
-  /* ------------------------------------------------------------------ */
 
-  const categoryPill =
-    variant === "featured" ? (
-      <span
-        className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide ${pillStyles.featured}`}
-      >
-        <Crown size={13} />
-        Featured
-      </span>
-    ) : (
-      <span
+  const categoryPill = (
+    <span
         className={`inline-flex w-fit max-w-full rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide ${
-          pillStyles[variant] || pillStyles.default
+            pillStyles[variant] || pillStyles.default
         }`}
-      >
+    >
         <span className="truncate">{category || "Personal"}</span>
-      </span>
-    );
+    </span>
+  );
 
   const titleElement = (
     <h2
@@ -448,8 +435,6 @@ function PostCard({
     );
   }
 
-  // Shows the WHOLE image (object-contain). A blurred copy of the same image
-  // fills any empty space so the frame never looks empty or cropped.
   function fittedImage(alt) {
     return (
       <>
@@ -483,19 +468,15 @@ function PostCard({
     );
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  Render                                                             */
-  /* ------------------------------------------------------------------ */
-
   return (
     <>
       <article
         className={`${baseCard} ${themes[variant] || themes.default}`}
       >
-        {/* ---------------- FEATURED ---------------- */}
+       
         {variant === "featured" && (
           <>
-            {/* desktop: L-shaped card built from two overlapping rounded blocks */}
+            
             <div className="pointer-events-none absolute left-0 top-0 hidden h-[280px] w-full overflow-hidden rounded-[22px] bg-[#5D3169] xl:block">
               <div className="absolute inset-y-0 right-0 w-[46%] overflow-hidden bg-[#76517C] [clip-path:polygon(19%_0,100%_0,100%_100%,0_100%)]">
                 {image ? (
@@ -510,7 +491,7 @@ function PostCard({
 
             <div className="pointer-events-none absolute bottom-0 left-0 top-0 hidden w-[57%] rounded-[22px] bg-[#5D3169] xl:block" />
 
-            {/* mobile / tablet image */}
+            
             {photo("h-44 w-full shrink-0 xl:hidden", title)}
 
             <div className="relative z-10 flex flex-1 flex-col p-6 xl:w-[57%] xl:p-7">
@@ -524,7 +505,7 @@ function PostCard({
           </>
         )}
 
-        {/* ---------------- TECHNOLOGY ---------------- */}
+       
         {variant === "technology" && (
           <div className={`flex flex-1 flex-col ${image ? "p-5" : "p-6"}`}>
             {categoryPill}
@@ -535,7 +516,7 @@ function PostCard({
           </div>
         )}
 
-        {/* ---------------- PRODUCTIVITY ---------------- */}
+        
         {variant === "productivity" && (
           <div className="flex flex-1 flex-col pb-5">
             <div className="px-6 pt-4">{categoryPill}</div>
@@ -551,7 +532,7 @@ function PostCard({
           </div>
         )}
 
-        {/* ---------------- DEVELOPER ---------------- */}
+       
         {variant === "developer" && (
           <div className="flex flex-1 flex-col pb-5">
             {photo("h-[170px] w-full shrink-0", title)}
@@ -566,7 +547,7 @@ function PostCard({
           </div>
         )}
 
-        {/* ---------------- LIFESTYLE ---------------- */}
+        
         {variant === "lifestyle" && (
           <div className="flex flex-1 flex-col p-6">
             {image ? (
@@ -605,14 +586,14 @@ function PostCard({
           </div>
         )}
 
-        {/* ---------------- PERSONAL ---------------- */}
+       
         {variant === "personal" && (
           <>
-            {/* clouds */}
+         
             <div className="pointer-events-none absolute -bottom-10 -right-8 h-28 w-72 rounded-full bg-[#3F2354]/50 blur-2xl" />
             <div className="pointer-events-none absolute bottom-6 right-28 h-14 w-44 rounded-full bg-[#B79ACB]/20 blur-xl" />
 
-            {/* post image, or the crescent moon when there is no image */}
+           
             {image ? (
               <div className="absolute bottom-[84px] right-5 top-5 w-[220px]">
                 {photo("h-full w-full rounded-xl", title)}
@@ -636,7 +617,7 @@ function PostCard({
           </>
         )}
 
-        {/* ---------------- DEFAULT ---------------- */}
+        
         {variant === "default" && (
           <div className="flex flex-1 flex-col">
             {image && photo("aspect-[16/10] w-full shrink-0", title)}
@@ -651,9 +632,7 @@ function PostCard({
         )}
       </article>
 
-      {/* ------------------------------------------------------------------ */}
-      {/*  Comments modal (unchanged)                                         */}
-      {/* ------------------------------------------------------------------ */}
+    
       {showComments && (
         <div
           className="fixed inset-0 z-[200] flex items-center justify-center bg-[#211A29]/45 p-4"
