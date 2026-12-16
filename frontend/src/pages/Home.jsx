@@ -32,6 +32,46 @@ const cards = [
   }
 ];
 
+const animationStyles = `
+  @keyframes gpFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .gp-card-wrap {
+    animation: gpFadeUp 0.55s ease-out backwards;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .gp-card-wrap:hover {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 14px 22px rgba(73, 39, 71, 0.16));
+    z-index: 20;
+  }
+
+  .gp-banner-flowers {
+    animation: gpFadeUp 0.8s ease-out 0.1s backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gp-card-wrap,
+    .gp-banner-flowers {
+      animation: none;
+      transition: none;
+    }
+
+    .gp-card-wrap:hover {
+      transform: none;
+    }
+  }
+`;
+
 function Home() {
   const navigate = useNavigate();
 
@@ -127,7 +167,8 @@ function Home() {
     return (
       <div
         key={post._id}
-        className={`min-h-0 min-w-0 ${layout.position}`}
+        style={{ animationDelay: `${(index % 6) * 80}ms` }}
+        className={`gp-card-wrap min-h-0 min-w-0 ${layout.position}`}
       >
         <PostCard
           postId={post._id}
@@ -159,6 +200,8 @@ function Home() {
       className="min-h-screen text-[#211A29] transition-colors duration-300"
       style={{ backgroundColor: "var(--gp-bg, #F8EDEA)" }}
     >
+      <style>{animationStyles}</style>
+
       <Navbar />
 
       <main className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12">
@@ -179,7 +222,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="pointer-events-none absolute right-0 top-0 h-full w-[52%] overflow-hidden">
+          <div className="gp-banner-flowers pointer-events-none absolute right-0 top-0 h-full w-[52%] overflow-hidden">
             <svg
               viewBox="0 0 560 200"
               className="absolute right-0 top-0 h-full w-full"
