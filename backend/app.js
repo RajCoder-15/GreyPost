@@ -4,6 +4,13 @@ const express = require("express");
 const cookieParser = require("cookie-parser");
 const path = require("path");
 
+
+const mongoose = require("mongoose");
+
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => console.log("MongoDB connected successfully"))
+    .catch(err => console.log(err));
+
 const app = express();
 const cors = require("cors");
 
