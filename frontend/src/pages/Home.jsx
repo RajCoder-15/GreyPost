@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Components/Navbar";
 import PostCard from "../Components/PostCard";
-import { LoaderCircle, BookOpen, Sparkles } from "lucide-react";
+import { LoaderCircle, BookOpen } from "lucide-react";
 
 
 const cards = [
@@ -155,11 +155,14 @@ function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFF8F5] text-[#211A29]">
+    <div
+      className="min-h-screen text-[#211A29] transition-colors duration-300"
+      style={{ backgroundColor: "var(--gp-bg, #F8EDEA)" }}
+    >
       <Navbar />
 
       <main className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12">
-        
+
         <section className="relative isolate flex min-h-[170px] items-center overflow-hidden py-7 sm:min-h-[185px]">
           <div className="relative z-20">
             <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#7B3F98]">
@@ -189,6 +192,35 @@ function Home() {
                   <stop offset=".45" stopColor="#EADDF4" stopOpacity=".85" />
                   <stop offset="1" stopColor="#F1E6F8" stopOpacity=".95" />
                 </linearGradient>
+
+                <g id="gpPeony" strokeWidth="1" strokeLinejoin="round">
+                  <g fill="#E6D3EC" stroke="#8A5F78">
+                    {[0, 51, 103, 154, 206, 257, 309].map(a => (
+                      <ellipse
+                        key={a}
+                        cx="0"
+                        cy="-20"
+                        rx="15"
+                        ry="22"
+                        transform={`rotate(${a})`}
+                      />
+                    ))}
+                  </g>
+                  <g fill="#C9A6BF" stroke="#8A5F78">
+                    {[25, 85, 145, 205, 265, 325].map(a => (
+                      <ellipse
+                        key={a}
+                        cx="0"
+                        cy="-12"
+                        rx="10"
+                        ry="15"
+                        transform={`rotate(${a})`}
+                      />
+                    ))}
+                  </g>
+                  <circle r="8" fill="#B58AA0" stroke="#8A5F78" />
+                  <circle r="3.5" fill="#6B2FA0" />
+                </g>
               </defs>
 
               <path
@@ -196,26 +228,20 @@ function Home() {
                 fill="url(#gpWash)"
               />
 
-              <path
-                d="M395 150 C440 120 480 85 545 40"
-                stroke="#9A6F88"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-
-              <g fill="#B58AA0" stroke="#8A5F78" strokeWidth="1">
-                <path d="M420 132 C398 112 394 94 403 80 C422 90 430 112 420 132Z" />
-                <path d="M446 112 C438 90 446 72 463 65 C472 84 464 102 446 112Z" />
-                <path d="M472 92 C453 74 452 56 463 43 C482 57 485 76 472 92Z" />
-                <path d="M498 72 C494 52 503 36 520 31 C527 50 516 66 498 72Z" />
-                <path d="M520 54 C506 38 508 22 519 12 C535 25 535 42 520 54Z" />
-                <path d="M432 140 C412 146 396 140 388 128 C406 122 424 128 432 140Z" />
+              <g fill="#9AA58F" stroke="#6F7A66" strokeWidth="1">
+                <ellipse cx="440" cy="146" rx="9" ry="24" transform="rotate(-65 440 146)" />
+                <ellipse cx="452" cy="58" rx="9" ry="24" transform="rotate(-30 452 58)" />
+                <ellipse cx="518" cy="122" rx="9" ry="24" transform="rotate(70 518 122)" />
+                <ellipse cx="500" cy="14" rx="8" ry="20" transform="rotate(25 500 14)" />
               </g>
+
+              <use href="#gpPeony" transform="translate(525 50) scale(0.65)" />
+              <use href="#gpPeony" transform="translate(415 128) scale(0.5)" />
+              <use href="#gpPeony" transform="translate(470 100)" />
             </svg>
           </div>
         </section>
 
-        
         <section className="pt-2">
           <div className="mb-5">
             <h2 className="font-sans text-[30px] font-bold tracking-tight text-[#211A29]">

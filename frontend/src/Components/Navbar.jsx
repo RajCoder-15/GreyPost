@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback, useRef } from "react";
 import {
     Plus,
@@ -10,11 +9,19 @@ import {
     LogOut,
     ListFilter,
     ChevronDown,
-    Check
+    Check,
+    Palette
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import CreatePostModal from "./CreatePostModal";
+import {
+    themeOptions,
+    DEFAULT_THEME,
+    getSavedTheme,
+    applyTheme,
+    getLuminance
+} from "../utils/theme";
 
 const categories = [
     "All",
@@ -31,12 +38,20 @@ function Navbar({ onPostCreated }) {
     const [showModal, setShowModal] = useState(false);
     const [showSearch, setShowSearch] = useState(false);
     const [showFilters, setShowFilters] = useState(false);
+    const [showTheme, setShowTheme] = useState(false);
+    const [activeTheme, setActiveTheme] = useState(getSavedTheme);
     const [loggingOut, setLoggingOut] = useState(false);
     const [unreadCount, setUnreadCount] = useState(0);
     const [activeCategory, setActiveCategory] = useState("All");
 
     const navigate = useNavigate();
     const filterRef = useRef(null);
+    const themeRef = useRef(null);
+
+    const isCustomTheme = !themeOptions.some(
+        option => option.color.toLowerCase() === activeTheme.toLowerCase()
+    );
+    const isTooDark = getLuminance(activeTheme) < 0.6;
 
     const fetchUnreadCount = useCallback(async () => {
         try {
@@ -63,6 +78,10 @@ function Navbar({ onPostCreated }) {
     }, [fetchUnreadCount]);
 
     useEffect(() => {
+        applyTheme(activeTheme, false);
+    }, [activeTheme]);
+
+    useEffect(() => {
         const onCategory = event => {
             setActiveCategory(event.detail || "All");
         };
@@ -84,6 +103,13 @@ function Navbar({ onPostCreated }) {
                 !filterRef.current.contains(event.target)
             ) {
                 setShowFilters(false);
+            }
+
+            if (
+                themeRef.current &&
+                !themeRef.current.contains(event.target)
+            ) {
+                setShowTheme(false);
             }
         }
 
@@ -107,6 +133,11 @@ function Navbar({ onPostCreated }) {
         if (window.location.pathname !== "/") {
             navigate("/");
         }
+    }
+
+    function chooseTheme(color) {
+        setActiveTheme(color);
+        applyTheme(color);
     }
 
     async function handleLogout() {
@@ -135,7 +166,13 @@ function Navbar({ onPostCreated }) {
 
     return (
         <>
-            <header className="sticky top-0 z-50 border-b border-[#EFE4EC] bg-[#FFFBF9]/95 backdrop-blur-xl">
+            <header
+                className="sticky top-0 z-50 border-b border-[#EFE4EC] backdrop-blur-xl"
+                style={{
+                    backgroundColor:
+                        "var(--gp-nav-bg, rgba(255, 251, 249, 0.95))"
+                }}
+            >
                 <nav className="mx-auto flex min-h-[74px] max-w-[1440px] items-center gap-3 px-5 sm:gap-4 sm:px-8 lg:px-12">
 
                     {showSearch ? (
@@ -265,6 +302,122 @@ function Navbar({ onPostCreated }) {
                                 >
                                     <House size={21} />
                                 </button>
+
+                                <div className="relative" ref={themeRef}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowTheme(previous => !previous)}
+                                        aria-label="Change page theme"
+                                        aria-expanded={showTheme}
+                                        className={`flex h-10 w-10 items-center justify-center rounded-full transition ${
+                                            showTheme
+                                                ? "bg-[#EAE0F4] text-[#593568]"
+                                                : "text-[#2B2230] hover:bg-[#F0E5F1]"
+                                        }`}
+                                    >
+                                        <Palette size={21} />
+                                    </button>
+
+                                    {showTheme && (
+                                        <div className="absolute right-0 top-[calc(100%+14px)] z-[100] w-[280px] rounded-2xl border border-[#EADDE7] bg-[#FFFBF9] p-4 shadow-[0_15px_45px_rgba(73,39,71,0.15)]">
+                                            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A829B]">
+                                                Page theme
+                                            </p>
+
+                                            <div className="mt-3 grid grid-cols-4 gap-x-2 gap-y-3">
+                                                {themeOptions.map(option => {
+                                                    const selected =
+                                                        option.color.toLowerCase() ===
+                                                        activeTheme.toLowerCase();
+
+                                                    return (
+                                                        <button
+                                                            type="button"
+                                                            key={option.color}
+                                                            onClick={() => chooseTheme(option.color)}
+                                                            title={`${option.name} ${option.color}`}
+                                                            className="flex flex-col items-center gap-1.5"
+                                                        >
+                                                            <span
+                                                                className={`flex h-10 w-10 items-center justify-center rounded-full border border-black/15 transition ${
+                                                                    selected
+                                                                        ? "ring-2 ring-[#6B2FA0] ring-offset-2 ring-offset-[#FFFBF9]"
+                                                                        : "hover:scale-105"
+                                                                }`}
+                                                                style={{ backgroundColor: option.color }}
+                                                            >
+                                                                {selected && (
+                                                                    <Check
+                                                                        size={16}
+                                                                        className="text-[#6B2FA0]"
+                                                                    />
+                                                                )}
+                                                            </span>
+
+                                                            <span className="text-[11px] text-[#6F6474]">
+                                                                {option.name}
+                                                            </span>
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+
+                                            <div className="mt-4 border-t border-[#EFE4EC] pt-3">
+                                                <label className="flex cursor-pointer items-center gap-3">
+                                                    <span
+                                                        className={`relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/15 ${
+                                                            isCustomTheme
+                                                                ? "ring-2 ring-[#6B2FA0] ring-offset-2 ring-offset-[#FFFBF9]"
+                                                                : ""
+                                                        }`}
+                                                        style={{
+                                                            background:
+                                                                "conic-gradient(#f87171, #fbbf24, #a3e635, #22d3ee, #818cf8, #e879f9, #f87171)"
+                                                        }}
+                                                    >
+                                                        {isCustomTheme && (
+                                                            <span
+                                                                className="h-5 w-5 rounded-full border border-white"
+                                                                style={{ backgroundColor: activeTheme }}
+                                                            />
+                                                        )}
+
+                                                        <input
+                                                            type="color"
+                                                            value={activeTheme}
+                                                            onChange={event => chooseTheme(event.target.value)}
+                                                            aria-label="Pick a custom background color"
+                                                            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                                                        />
+                                                    </span>
+
+                                                    <span className="min-w-0">
+                                                        <span className="block text-sm font-medium text-[#352B38]">
+                                                            Custom color
+                                                        </span>
+                                                        <span className="block text-xs uppercase text-[#897A8D]">
+                                                            {activeTheme}
+                                                        </span>
+                                                    </span>
+                                                </label>
+
+                                                {isTooDark && (
+                                                    <p className="mt-2 text-xs text-[#9A6A2F]">
+                                                        Dark colors can make text hard to read. A lighter shade works best.
+                                                    </p>
+                                                )}
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => chooseTheme(DEFAULT_THEME)}
+                                                    className="mt-3 w-full rounded-full border border-[#E6D9E3] py-2 text-xs font-medium text-[#593568] transition hover:bg-[#F0E5F1]"
+                                                >
+                                                    Reset to default
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
 
                                 <button
                                     type="button"
