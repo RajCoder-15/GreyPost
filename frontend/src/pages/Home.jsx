@@ -4,17 +4,7 @@ import Navbar from "../Components/Navbar";
 import PostCard from "../Components/PostCard";
 import { LoaderCircle, BookOpen, Sparkles } from "lucide-react";
 
-/*
-  Desktop (xl) layout: 24-column grid, 3 rows  -> 280px / 118px / 280px
 
-  ┌───────────── featured ─────────────┬──── technology ────┬─ productivity ─┐
-  │ (cols 1-12, rows 1-2, L-shaped)    │ cols 13-18, row 1  │ cols 19-24     │
-  ├──────────────┬─────────────────────┤                    │ rows 1-2       │
-  │              │                     │                    ├────────────────┤
-  ├─ lifestyle ──┤   developer         ├──────── personal ──┴────────────────┤
-  │ cols 1-7     │   cols 8-14, rows 2-3│ cols 15-24, row 3                   │
-  └──────────────┴─────────────────────┴─────────────────────────────────────┘
-*/
 const cards = [
   {
     variant: "featured",
@@ -169,7 +159,7 @@ function Home() {
       <Navbar />
 
       <main className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12">
-        {/* ---------------- Hero ---------------- */}
+        
         <section className="relative isolate flex min-h-[170px] items-center overflow-hidden py-7 sm:min-h-[185px]">
           <div className="relative z-20">
             <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#7B3F98]">
@@ -225,27 +215,12 @@ function Home() {
           </div>
         </section>
 
-        {/* ---------------- Latest stories ---------------- */}
+        
         <section className="pt-2">
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <h2 className="font-sans text-[24px] font-bold tracking-tight text-[#211A29] sm:text-[26px]">
+          <div className="mb-5">
+            <h2 className="font-sans text-[30px] font-bold tracking-tight text-[#211A29]">
               Latest stories
             </h2>
-
-            <div className="flex items-center gap-5">
-              <span className="hidden items-center gap-2 rounded-full bg-[#F0E4F5] px-4 py-2 text-[13px] font-semibold text-[#6B3F8A] sm:flex">
-                <Sparkles size={15} />
-                Editor's pick
-              </span>
-
-              <button
-                type="button"
-                onClick={() => setSelectedCategory("All")}
-                className="flex items-center gap-2 text-[14px] font-bold text-[#211A29] hover:text-[#80518A]"
-              >
-                More perspectives <span className="text-lg">→</span>
-              </button>
-            </div>
           </div>
 
           {loading ? (
