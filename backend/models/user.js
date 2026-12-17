@@ -27,9 +27,17 @@ const userSchema = mongoose.Schema({
         unique: true
     },
 
+    googleId: {
+        type: String,
+        unique: true,
+        sparse: true,
+        default: null
+    },
+
     password: {
         type: String,
-        required: true
+        required: false,
+        default: null
     },
 
     resetPasswordOtpHash: {
@@ -64,7 +72,7 @@ const userSchema = mongoose.Schema({
 
     age: {
         type: Number,
-        required: true
+        default: null
     },
 
     profilepic: {
