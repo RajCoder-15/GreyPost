@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const express = require("express");
+
 const cookieParser = require("cookie-parser");
 const path = require("path");
 
@@ -28,10 +29,12 @@ const userRoutes = require("./routes/userroutes");
 const postRoutes = require("./routes/postroutes");
 const commentRoutes = require("./routes/commentroutes");
 const notificationRoutes = require("./routes/notificationroutes");
+const passport = require("./config/passport");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use(passport.initialize());
 
 app.use(
     express.static(
