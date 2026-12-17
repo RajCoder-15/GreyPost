@@ -1,4 +1,6 @@
 const express = require("express");
+const passport = require("passport");
+const jwt = require("jsonwebtoken");
 const router = express.Router();
 const isLoggedIn = require("../middleware/authmiddleware");
 
@@ -36,5 +38,37 @@ router.post("/forgot-password/send-otp", sendResetOtp);
 router.post("/forgot-password/verify-otp", verifyResetOtp);
 router.post("/forgot-password/reset", resetPassword);
 
+router.get(
+    "/auth/google",
+    passport.authenticate("google", {
+        scope: ["profile", "email"],
+        session: false
+    })
+);
+
+router.get(
+    "/auth/google/callback",
+    passport.authenticate("google", {
+        session: false,
+        failureRedirect: "http://localhost:5173/login"
+    }),
+    (req, res) => {
+        const token = jwt.sign(
+            {
+                email: req.user.email,
+                userid: req.user._id
+            },
+            process.env.JWT_SECRET
+        );
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false
+        });
+
+        res.redirect("http://localhost:5173/");
+    }
+);
 
 module.exports = router;
