@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 import { useState, useEffect, useCallback, useRef } from "react";
 import {
     Plus,
@@ -56,7 +57,7 @@ function Navbar({ onPostCreated }) {
     const fetchUnreadCount = useCallback(async () => {
         try {
             const response = await fetch(
-                "http://localhost:3000/notifications/unread-count",
+                `${API_URL}/notifications/unread-count`,
                 { credentials: "include" }
             );
 
@@ -147,7 +148,7 @@ function Navbar({ onPostCreated }) {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/logout",
+                `${API_URL}/logout`,
                 {
                     method: "GET",
                     credentials: "include"

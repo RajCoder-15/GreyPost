@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -36,7 +37,7 @@ function FollowList() {
 
             try {
                 const response = await fetch(
-                    "http://localhost:3000/profile",
+                    `${API_URL}/profile`,
                     { credentials: "include" }
                 );
 
@@ -96,7 +97,7 @@ function FollowList() {
 
         return user.profilepic.startsWith("http")
             ? user.profilepic
-            : `http://localhost:3000/${user.profilepic.replace(/^\/+/, "")}`;
+            : `${API_URL}/${user.profilepic.replace(/^\/+/, "")}`;
     }
 
     return (

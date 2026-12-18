@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -37,7 +38,7 @@ function Profile() {
     const [selectedCoverFile, setSelectedCoverFile] = useState(null);
 
     async function loadProfile() {
-        const authResponse = await fetch("http://localhost:3000/me", {
+        const authResponse = await fetch(`${API_URL}/me`, {
             credentials: "include"
         });
 
@@ -46,7 +47,7 @@ function Profile() {
             return null;
         }
 
-        const response = await fetch("http://localhost:3000/profile", {
+        const response = await fetch(`${API_URL}/profile`, {
             credentials: "include"
         });
 
@@ -106,7 +107,7 @@ function Profile() {
     function getImageUrl(image) {
         if (!image || image === "default.webp") return "";
         if (image.startsWith("http")) return image;
-        return `http://localhost:3000/${image.replace(/^\/+/, "")}`;
+        return `${API_URL}/${image.replace(/^\/+/, "")}`;
     }
 
     function handleImageSelection(event, type) {
@@ -163,7 +164,7 @@ function Profile() {
             setUploadingType(type);
             setUploadError("");
 
-            const response = await fetch(`http://localhost:3000${endpoint}`, {
+            const response = await fetch(`${API_URL}${endpoint}`, {
                 method: "POST",
                 credentials: "include",
                 body: formData
@@ -230,7 +231,7 @@ function Profile() {
             setDeletingPostId(postId);
 
             const response = await fetch(
-                `http://localhost:3000/delete/${postId}`,
+                `${API_URL}/delete/${postId}`,
                 {
                     method: "DELETE",
                     credentials: "include"
@@ -286,7 +287,7 @@ function Profile() {
             setSaving(true);
 
             const response = await fetch(
-                `http://localhost:3000/update/${editingPost._id}`,
+                `${API_URL}/update/${editingPost._id}`,
                 {
                     method: "PUT",
                     credentials: "include",

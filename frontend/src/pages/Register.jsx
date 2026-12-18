@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -20,7 +21,7 @@ function Register() {
         setLoading(true);
 
         try {
-            const response = await fetch("http://localhost:3000/register", {
+            const response = await fetch(`${API_URL}/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

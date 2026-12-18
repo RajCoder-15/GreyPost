@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -21,7 +22,7 @@ function Login() {
         setLoading(true);
 
         try {
-            const response = await fetch("http://localhost:3000/login", {
+            const response = await fetch(`${API_URL}/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -47,7 +48,7 @@ function Login() {
     }
 
     function handleGoogleLogin() {
-        window.location.href = "http://localhost:3000/auth/google";
+        window.location.href = `${API_URL}/auth/google`;
     }
 
     return (

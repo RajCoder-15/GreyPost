@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 import {
   Heart,
@@ -64,7 +65,7 @@ function PostCard({
     if (!path || path === "default.webp") return "";
     if (path.startsWith("http")) return path;
 
-    return `http://localhost:3000/${path.replace(/^\/+/, "")}`;
+    return `${API_URL}/${path.replace(/^\/+/, "")}`;
   }
 
   function openProfile(name) {
@@ -80,7 +81,7 @@ function PostCard({
 
     try {
       const response = await fetch(
-        `http://localhost:3000/${endpoint}/${userId}`,
+        `${API_URL}/${endpoint}/${userId}`,
         { credentials: "include" }
       );
 
@@ -101,7 +102,7 @@ function PostCard({
 
     try {
       const response = await fetch(
-        `http://localhost:3000/like/${postId}`,
+        `${API_URL}/like/${postId}`,
         { credentials: "include" }
       );
 
@@ -133,7 +134,7 @@ function PostCard({
 
     try {
       const response = await fetch(
-        `http://localhost:3000/comments/${postId}`,
+        `${API_URL}/comments/${postId}`,
         { credentials: "include" }
       );
 
@@ -173,7 +174,7 @@ function PostCard({
 
     try {
       const response = await fetch(
-        `http://localhost:3000/comments/${postId}`,
+        `${API_URL}/comments/${postId}`,
         {
           method: "POST",
           credentials: "include",
@@ -214,7 +215,7 @@ function PostCard({
 
     try {
       const response = await fetch(
-        `http://localhost:3000/comments/item/${commentId}`,
+        `${API_URL}/comments/item/${commentId}`,
         {
           method: "DELETE",
           credentials: "include"

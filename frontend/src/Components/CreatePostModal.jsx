@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useEffect, useState } from "react";
 import {
@@ -99,7 +100,7 @@ function CreatePostModal({ onClose, onPostCreated }) {
         setError("");
 
         try {
-            const response = await fetch("http://localhost:3000/post", {
+            const response = await fetch(`${API_URL}/post`, {
                 method: "POST",
                 credentials: "include",
                 body: formData

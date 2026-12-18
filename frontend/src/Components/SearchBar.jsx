@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useState } from "react";
 import {
@@ -39,7 +40,7 @@ function SearchBar() {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/search?q=${encodeURIComponent(query)}`,
+                `${API_URL}/search?q=${encodeURIComponent(query)}`,
                 { credentials: "include" }
             );
 
@@ -78,7 +79,7 @@ function SearchBar() {
 
         return user.profilepic.startsWith("http")
             ? user.profilepic
-            : `http://localhost:3000/${user.profilepic.replace(/^\/+/, "")}`;
+            : `${API_URL}/${user.profilepic.replace(/^\/+/, "")}`;
     }
 
     function openProfile(username) {

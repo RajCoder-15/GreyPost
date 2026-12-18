@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -33,7 +34,7 @@ function EditProfile() {
     async function loadProfile() {
       try {
         const response = await fetch(
-          "http://localhost:3000/profile",
+          `${API_URL}/profile`,
           { credentials: "include" }
         );
 
@@ -95,7 +96,7 @@ function EditProfile() {
       setSaving(true);
 
       const response = await fetch(
-        "http://localhost:3000/profile",
+        `${API_URL}/profile`,
         {
           method: "PUT",
           credentials: "include",

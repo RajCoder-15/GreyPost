@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -24,7 +25,7 @@ function Notifications() {
         try {
             setError("");
 
-            const response = await fetch("http://localhost:3000/notifications", {
+            const response = await fetch(`${API_URL}/notifications`, {
                 credentials: "include"
             });
 
@@ -53,7 +54,7 @@ function Notifications() {
     function getImageUrl(path) {
         if (!path || path === "default.webp") return "";
         if (path.startsWith("http")) return path;
-        return `http://localhost:3000/${path.replace(/^\/+/, "")}`;
+        return `${API_URL}/${path.replace(/^\/+/, "")}`;
     }
 
     function openProfile(username) {
@@ -67,7 +68,7 @@ function Notifications() {
         setMarkingAll(true);
 
         try {
-            const response = await fetch("http://localhost:3000/notifications/read-all", {
+            const response = await fetch(`${API_URL}/notifications/read-all`, {
                 method: "PATCH",
                 credentials: "include"
             });
@@ -93,7 +94,7 @@ function Notifications() {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/notifications/${notificationId}/read`,
+                `${API_URL}/notifications/${notificationId}/read`,
                 {
                     method: "PATCH",
                     credentials: "include"

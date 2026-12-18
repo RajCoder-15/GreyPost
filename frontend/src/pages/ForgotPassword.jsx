@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -35,7 +36,7 @@ function ForgotPassword() {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/forgot-password/send-otp",
+                `${API_URL}/forgot-password/send-otp`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -67,7 +68,7 @@ function ForgotPassword() {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/forgot-password/verify-otp",
+                `${API_URL}/forgot-password/verify-otp`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -110,7 +111,7 @@ function ForgotPassword() {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/forgot-password/reset",
+                `${API_URL}/forgot-password/reset`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

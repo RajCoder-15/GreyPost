@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -23,7 +24,7 @@ function UserProfile() {
 
             try {
                 const response = await fetch(
-                    `http://localhost:3000/profile/${username}`,
+                    `${API_URL}/profile/${username}`,
                     { credentials: "include" }
                 );
 
@@ -77,7 +78,7 @@ function UserProfile() {
         if (!image || image === "default.webp") return "";
         if (image.startsWith("http")) return image;
 
-        return `http://localhost:3000/${image.replace(/^\/+/, "")}`;
+        return `${API_URL}/${image.replace(/^\/+/, "")}`;
     }
 
     async function toggleFollow() {
@@ -96,7 +97,7 @@ function UserProfile() {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/${endpoint}/${user._id}`,
+                `${API_URL}/${endpoint}/${user._id}`,
                 {
                     method: "GET",
                     credentials: "include"

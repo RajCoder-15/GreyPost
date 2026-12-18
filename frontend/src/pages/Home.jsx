@@ -1,3 +1,4 @@
+import { API_URL } from "../api";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Components/Navbar";
@@ -87,7 +88,7 @@ function Home() {
 
     async function fetchFeed() {
       try {
-        const response = await fetch("http://localhost:3000/getFeed", {
+        const response = await fetch(`${API_URL}/getFeed`, {
           credentials: "include"
         });
 
@@ -157,7 +158,7 @@ function Home() {
     if (!path || path === "default.webp") return "";
     if (path.startsWith("http")) return path;
 
-    return `http://localhost:3000/${path.replace(/^\/+/, "")}`;
+    return `${API_URL}/${path.replace(/^\/+/, "")}`;
   }
 
   function renderPost(post, index) {
