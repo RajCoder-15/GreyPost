@@ -1,3 +1,4 @@
+
 const express = require("express");
 const passport = require("passport");
 const jwt = require("jsonwebtoken");
@@ -16,23 +17,25 @@ const {
     resetPassword
 } = require("../controllers/passwordController");
 
+const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
+
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+};
 
 router.get("/login", (req, res) => {
     res.render("login");
 });
 
-
 router.post("/register", register);
-
 router.post("/login", login);
-
 router.get("/logout", logout);
 
-
-
-router.get("/me", isLoggedIn, (req,res)=>{
+router.get("/me", isLoggedIn, (req, res) => {
     res.status(200).json(req.user);
-})
+});
 
 router.post("/forgot-password/send-otp", sendResetOtp);
 router.post("/forgot-password/verify-otp", verifyResetOtp);
@@ -51,7 +54,7 @@ router.get(
     "/auth/google/callback",
     passport.authenticate("google", {
         session: false,
-        failureRedirect: "http://localhost:5173/login"
+        failureRedirect: `${FRONTEND_URL}/login`
     }),
     (req, res) => {
         const token = jwt.sign(
@@ -62,13 +65,9 @@ router.get(
             process.env.JWT_SECRET
         );
 
-        res.cookie("token", token, {
-            httpOnly: true,
-            sameSite: "lax",
-            secure: false
-        });
+        res.cookie("token", token, cookieOptions);
 
-        res.redirect("http://localhost:5173/");
+        res.redirect(`${FRONTEND_URL}/`);
     }
 );
 
