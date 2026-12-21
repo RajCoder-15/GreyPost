@@ -1,4 +1,5 @@
 const userModel = require("../models/user");
+const cloudinary = require("../config/cloudinary");
 
 
 
@@ -130,17 +131,36 @@ const profileUploadPage = (req, res) => {
 
 
 const uploadProfile = async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).send("Please select an image");
+        }
 
-    let user = await userModel.findOne({
-        email: req.user.email
-    });
+        const result = await cloudinary.uploader.upload(
+            `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}`,
+            {
+                folder: "greypost/profiles"
+            }
+        );
 
-    user.profilepic = req.file.filename;
+        const user = await userModel.findOneAndUpdate(
+            { email: req.user.email },
+            { $set: { profilepic: result.secure_url } },
+            { new: true }
+        );
 
-    await user.save();
+        if (!user) {
+            return res.status(404).send("User not found");
+        }
 
-    res.redirect("/profile");
+        res.redirect("/profile");
+
+    } catch (error) {
+        console.error("Profile upload error:", error);
+        res.status(500).send("Profile upload failed");
+    }
 };
+
 
 
 const uploadProfileImage = async (req, res) => {
@@ -151,9 +171,16 @@ const uploadProfileImage = async (req, res) => {
             });
         }
 
+        const result = await cloudinary.uploader.upload(
+            `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}`,
+            {
+                folder: "greypost/profiles"
+            }
+        );
+
         const user = await userModel.findByIdAndUpdate(
             req.user.userid,
-            { $set: { profilepic: `images/uploads/${req.file.filename}` } },
+            { $set: { profilepic: result.secure_url } },
             { new: true }
         ).select("-password");
 
@@ -167,13 +194,16 @@ const uploadProfileImage = async (req, res) => {
             message: "Profile picture updated successfully",
             user
         });
+
     } catch (error) {
         console.error("Profile picture upload error:", error);
+
         return res.status(500).json({
             message: "Failed to update profile picture"
         });
     }
 };
+
 
 const uploadCoverImage = async (req, res) => {
     try {
@@ -183,9 +213,16 @@ const uploadCoverImage = async (req, res) => {
             });
         }
 
+        const result = await cloudinary.uploader.upload(
+            `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}`,
+            {
+                folder: "greypost/covers"
+            }
+        );
+
         const user = await userModel.findByIdAndUpdate(
             req.user.userid,
-            { $set: {coverpic: `images/uploads/${req.file.filename}` } },
+            { $set: { coverpic: result.secure_url } },
             { new: true }
         ).select("-password");
 
@@ -199,13 +236,16 @@ const uploadCoverImage = async (req, res) => {
             message: "Cover art updated successfully",
             user
         });
+
     } catch (error) {
         console.error("Cover art upload error:", error);
+
         return res.status(500).json({
             message: "Failed to update cover art"
         });
     }
 };
+
 
 
 
