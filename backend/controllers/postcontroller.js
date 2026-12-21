@@ -2,6 +2,7 @@
 const postModel = require("../models/post");
 const userModel = require("../models/user");
 const notificationModel = require("../models/notification");
+const cloudinary = require("../config/cloudinary");
 
 const allowedCategories = [
     "Technology",
@@ -45,10 +46,19 @@ const createPost = async (req, res) => {
             });
         }
 
-        const image = req.file
-            ? `/images/${req.file.filename}`
-            : "";
+        let image = "";
 
+        if (req.file) {
+            const result = await cloudinary.uploader.upload(
+                `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}`,
+                {
+                    folder: "greypost/posts"
+                }
+            );
+
+            image = result.secure_url;
+        }
+        
         const post = await postModel.create({
             user: user._id,
             title,
