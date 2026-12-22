@@ -101,7 +101,7 @@ function FollowList() {
     }
 
     return (
-        <main className="min-h-screen overflow-x-hidden bg-[#faf7f1] px-4 py-8 text-[#352b23] sm:py-12">
+        <main className="min-h-screen overflow-x-hidden px-4 py-8 text-[#352b23] sm:py-12" style={{ backgroundColor: "var(--gp-bg, #F8EDEA)" }}>
             <section className="mx-auto w-full max-w-2xl">
                 <button
                     type="button"
@@ -162,7 +162,7 @@ function FollowList() {
                         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
                             <AlertCircle size={24} />
                         </div>
-                        <p className="mt-4 font-medium text-white">
+                        <p className="mt-4 font-medium text-[#211A29]">
                             Couldn't load the list
                         </p>
                         <p className="mx-auto mt-2 max-w-sm text-sm text-[#796b5d]">

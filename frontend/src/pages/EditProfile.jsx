@@ -152,7 +152,7 @@ function EditProfile() {
   }
 
   return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-white px-4 py-8 text-[#352b23] sm:px-6 sm:py-12">
+    <main className="relative min-h-screen w-full overflow-hidden px-4 py-8 text-[#352b23] sm:px-6 sm:py-12" style={{ backgroundColor: "var(--gp-bg, #F8EDEA)" }}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[38rem] max-w-full -translate-x-1/2 rounded-full bg-[#87472b]/[0.12] blur-[120px]"
@@ -323,7 +323,7 @@ function EditProfile() {
                   maxLength={160}
                   rows={4}
                   placeholder="Share a little about yourself, your interests, or what you love..."
-                  className="w-full resize-none rounded-xl border border-[#e8ded2] bg-white px-4 py-3.5 text-sm leading-6 text-white outline-none transition placeholder:text-[#a99a8b] hover:border-white/[0.15] focus:border-[#c58a68]/60 focus:ring-4 focus:ring-[#a45b37]/[0.08]"
+                  className="w-full resize-none rounded-xl border border-[#e8ded2] bg-white px-4 py-3.5 text-sm leading-6 text-[#211A29] outline-none transition placeholder:text-[#a99a8b] hover:border-white/[0.15] focus:border-[#c58a68]/60 focus:ring-4 focus:ring-[#a45b37]/[0.08]"
                 />
 
                 <p className="mt-2 text-xs text-[#998777]">
