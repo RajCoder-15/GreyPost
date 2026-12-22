@@ -22,7 +22,7 @@ const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
 const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+    sameSite: "lax"
 };
 
 router.get("/login", (req, res) => {
