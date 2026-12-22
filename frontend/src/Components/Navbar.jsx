@@ -20,8 +20,7 @@ import {
     themeOptions,
     DEFAULT_THEME,
     getSavedTheme,
-    applyTheme,
-    getLuminance
+    applyTheme
 } from "../utils/theme";
 
 const categories = [
@@ -52,7 +51,7 @@ function Navbar({ onPostCreated }) {
     const isCustomTheme = !themeOptions.some(
         option => option.color.toLowerCase() === activeTheme.toLowerCase()
     );
-    const isTooDark = getLuminance(activeTheme) < 0.6;
+   
 
     const fetchUnreadCount = useCallback(async () => {
         try {
@@ -402,11 +401,7 @@ function Navbar({ onPostCreated }) {
                                                     </span>
                                                 </label>
 
-                                                {isTooDark && (
-                                                    <p className="mt-2 text-xs text-[#9A6A2F]">
-                                                        Dark colors can make text hard to read. A lighter shade works best.
-                                                    </p>
-                                                )}
+                                               
 
                                                 <button
                                                     type="button"

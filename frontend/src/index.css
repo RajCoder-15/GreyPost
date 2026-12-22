@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
@@ -19,6 +18,11 @@
   --gp-line: #EDE1E6;
   --gp-accent: #75418C;
   --gp-accent-dark: #492747;
+  --gp-bg: #F8EDEA;
+  --gp-nav-bg: rgba(252, 246, 244, 0.95);
+  --gp-surface: #FFFFFF;
+  --gp-text: #211A29;
+  --gp-text-muted: #6F6474;
 }
 
 * {
@@ -33,7 +37,9 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--gp-paper);
+  background: var(--gp-bg, var(--gp-paper));
+  color: var(--gp-text, #211A29);
+  transition: background-color 0.3s ease;
 }
 
 button,
@@ -65,4 +71,17 @@ h3 {
 
 #root {
   min-height: 100vh;
+}
+
+/* Text that follows the theme (dark on light themes, light on dark themes) */
+.text-ink {
+  color: var(--gp-text);
+}
+
+.text-ink-muted {
+  color: var(--gp-text-muted);
+}
+
+.bg-theme {
+  background-color: var(--gp-bg);
 }
