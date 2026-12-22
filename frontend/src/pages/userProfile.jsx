@@ -177,7 +177,7 @@ function UserProfile() {
     const posts = user.posts || [];
 
     return (
-        <main className="min-h-screen overflow-x-hidden bg-white px-3 py-6 text-[#352b23] sm:px-6 sm:py-10">
+        <main className="min-h-screen overflow-x-hidden px-3 py-6 text-[#352b23] sm:px-6 sm:py-10" style={{ backgroundColor: "var(--gp-bg, #F8EDEA)" }}>
             <section className="mx-auto w-full max-w-3xl">
                 <div className="overflow-hidden rounded-2xl border border-[#e8ded2] bg-white sm:rounded-3xl">
                     <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-[#a45b37] via-[#d8bba7] to-[#eee5da] sm:h-56">
@@ -279,7 +279,7 @@ function UserProfile() {
                 </div>
 
                 <div className="mb-5 mt-8">
-                    <h2 className="text-xl font-bold">Posts</h2>
+                    <h2 className="text-xl font-bold text-ink">Posts</h2>
                     <p className="mt-1 text-sm text-[#998777]">
                         Posts shared by @{user.username}
                     </p>
@@ -288,19 +288,25 @@ function UserProfile() {
                 {posts.length > 0 ? (
                     <div className="space-y-5">
                         {posts.map((post) => (
-                            <PostCard
-                                key={post._id}
-                                postId={post._id}
-                                username={post.user?.username || user.username}
-                                userId={post.user?._id || user._id}
-                                currentUserId={currentUser._id}
-                                image={post.image
-                                    ? getImageUrl(post.image)
-                                    : ""}
-                                caption={post.content || ""}
-                                likes={post.likes || []}
-                                isFollowing={following}
-                            />
+                                <PostCard
+                                    key={post._id}
+                                    postId={post._id}
+                                    title={post.title}
+                                    category={post.category}
+                                    date={post.date}
+                                    profilepic={post.user?.profilepic || user.profilepic}
+                                    commentsCount={post.commentsCount || 0}
+                                    username={post.user?.username || user.username}
+                                    userId={post.user?._id || user._id}
+                                    currentUserId={currentUser._id}
+                                    variant="default"
+                                    image={post.image
+                                        ? getImageUrl(post.image)
+                                        : ""}
+                                    caption={post.content || ""}
+                                    likes={post.likes || []}
+                                    isFollowing={following}
+                                />
                         ))}
                     </div>
                 ) : (

@@ -564,10 +564,9 @@ function Profile() {
                         </div>
                     </aside>
 
-                    {/* ---------------- Posts ---------------- */}
                     <section className="min-w-0">
                         <div className="mb-5 flex items-center justify-between gap-4">
-                            <h2 className="font-sans text-[24px] font-bold tracking-tight sm:text-[26px]">
+                            <h2 className="font-sans text-[24px] font-bold tracking-tight text-ink sm:text-[26px]">
                                 Your stories
                             </h2>
 
@@ -672,6 +671,7 @@ function Profile() {
                                             image={getImageUrl(post.image)}
                                             caption={post.content || ""}
                                             likes={post.likes || []}
+                                            commentsCount={post.commentsCount || 0}
                                             isFollowing={false}
                                             variant="default"
                                             onEdit={() => startEdit(post)}

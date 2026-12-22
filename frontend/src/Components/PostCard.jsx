@@ -14,6 +14,7 @@ import {
   BookOpen,
   X
 } from "lucide-react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 
 function PostCard({
@@ -28,6 +29,7 @@ function PostCard({
   image,
   caption,
   likes: initialLikes = [],
+  commentsCount: initialCommentsCount = 0,
   isFollowing: initialFollowing,
   variant = "default",
   onEdit,
@@ -40,6 +42,8 @@ function PostCard({
   const [likeLoading, setLikeLoading] = useState(false);
   const [likesCount, setLikesCount] = useState(initialLikes.length);
   const [following, setFollowing] = useState(initialFollowing);
+  const [commentsCount, setCommentsCount] = useState(initialCommentsCount);
+  const [imageFailed, setImageFailed] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState([]);
   const [commentText, setCommentText] = useState("");
@@ -60,6 +64,18 @@ function PostCard({
   useEffect(() => {
     setFollowing(initialFollowing);
   }, [initialFollowing]);
+
+  // keep the comment count in sync when the feed is refreshed
+  useEffect(() => {
+    setCommentsCount(initialCommentsCount);
+  }, [initialCommentsCount]);
+
+  // if the image link is broken (old uploads), show the placeholder instead
+  useEffect(() => {
+    setImageFailed(false);
+  }, [image]);
+
+  const hasImage = Boolean(image) && !imageFailed;
 
   function getImageUrl(path) {
     if (!path || path === "default.webp") return "";
@@ -144,7 +160,9 @@ function PostCard({
         throw new Error(data.message || "Unable to load comments");
       }
 
-      setComments(data.comments || []);
+      const loadedComments = data.comments || [];
+      setComments(loadedComments);
+      setCommentsCount(loadedComments.length);
     } catch (error) {
       setCommentError(error.message || "Unable to load comments");
     } finally {
@@ -195,6 +213,7 @@ function PostCard({
 
       if (data.comment) {
         setComments(previous => [data.comment, ...previous]);
+        setCommentsCount(previous => previous + 1);
       } else {
         await fetchComments();
       }
@@ -231,6 +250,7 @@ function PostCard({
       setComments(previous =>
         previous.filter(comment => comment._id !== commentId)
       );
+      setCommentsCount(previous => Math.max(0, previous - 1));
     } catch (error) {
       setCommentError(error.message || "Unable to delete comment");
     } finally {
@@ -441,6 +461,7 @@ function PostCard({
           className={iconButton}
         >
           <MessageCircle size={17} />
+          {commentsCount > 0 && <span>{commentsCount}</span>}
         </button>
 
         {canFollow && (
@@ -480,6 +501,7 @@ function PostCard({
           src={image}
           alt={alt || title || "Post image"}
           loading="lazy"
+          onError={() => setImageFailed(true)}
           className="relative h-full w-full object-contain"
         />
       </>
@@ -491,7 +513,7 @@ function PostCard({
       <div
         className={`relative flex items-center justify-center overflow-hidden bg-[#EADCE8] ${className}`}
       >
-        {image ? (
+        {hasImage ? (
           fittedImage(alt)
         ) : (
           <BookOpen size={30} className="text-[#A18AA4]" />
@@ -505,13 +527,13 @@ function PostCard({
       <article
         className={`${baseCard} ${themes[variant] || themes.default}`}
       >
-       
+
         {variant === "featured" && (
           <>
-            
+
             <div className="pointer-events-none absolute left-0 top-0 hidden h-[280px] w-full overflow-hidden rounded-[22px] bg-[#5D3169] xl:block">
               <div className="absolute inset-y-0 right-0 w-[46%] overflow-hidden bg-[#76517C] [clip-path:polygon(19%_0,100%_0,100%_100%,0_100%)]">
-                {image ? (
+                {hasImage ? (
                   fittedImage(title || "Featured story")
                 ) : (
                   <div className="flex h-full w-full items-center justify-center">
@@ -523,7 +545,7 @@ function PostCard({
 
             <div className="pointer-events-none absolute bottom-0 left-0 top-0 hidden w-[57%] rounded-[22px] bg-[#5D3169] xl:block" />
 
-            
+
             {photo("h-44 w-full shrink-0 xl:hidden", title)}
 
             <div className="relative z-10 flex flex-1 flex-col p-6 xl:w-[57%] xl:p-7">
@@ -537,18 +559,18 @@ function PostCard({
           </>
         )}
 
-       
+
         {variant === "technology" && (
-          <div className={`flex flex-1 flex-col ${image ? "p-5" : "p-6"}`}>
+          <div className={`flex flex-1 flex-col ${hasImage ? "p-5" : "p-6"}`}>
             {categoryPill}
-            {image && photo("mt-2.5 h-[84px] w-full shrink-0 rounded-xl", title)}
+            {hasImage && photo("mt-2.5 h-[84px] w-full shrink-0 rounded-xl", title)}
             <div className="mt-3">{titleElement}</div>
-            {!image && <div className="mt-3">{captionElement}</div>}
+            {!hasImage && <div className="mt-3">{captionElement}</div>}
             {footer()}
           </div>
         )}
 
-        
+
         {variant === "productivity" && (
           <div className="flex flex-1 flex-col pb-5">
             <div className="px-6 pt-4">{categoryPill}</div>
@@ -564,7 +586,7 @@ function PostCard({
           </div>
         )}
 
-       
+
         {variant === "developer" && (
           <div className="flex flex-1 flex-col pb-5">
             {photo("h-[170px] w-full shrink-0", title)}
@@ -579,10 +601,10 @@ function PostCard({
           </div>
         )}
 
-        
+
         {variant === "lifestyle" && (
           <div className="flex flex-1 flex-col p-6">
-            {image ? (
+            {hasImage ? (
               <div className="absolute right-5 top-5 h-[124px] w-[124px]">
                 {photo("h-full w-full rounded-xl", title)}
               </div>
@@ -607,10 +629,10 @@ function PostCard({
 
             {categoryPill}
 
-            <div className={`relative z-10 mt-4 ${image ? "pr-[140px]" : "pr-14"}`}>
+            <div className={`relative z-10 mt-4 ${hasImage ? "pr-[140px]" : "pr-14"}`}>
               {titleElement}
             </div>
-            <div className={`relative z-10 mt-2 ${image ? "pr-[140px]" : ""}`}>
+            <div className={`relative z-10 mt-2 ${hasImage ? "pr-[140px]" : ""}`}>
               {captionElement}
             </div>
 
@@ -618,15 +640,15 @@ function PostCard({
           </div>
         )}
 
-       
+
         {variant === "personal" && (
           <>
-         
+
             <div className="pointer-events-none absolute -bottom-10 -right-8 h-28 w-72 rounded-full bg-[#3F2354]/50 blur-2xl" />
             <div className="pointer-events-none absolute bottom-6 right-28 h-14 w-44 rounded-full bg-[#B79ACB]/20 blur-xl" />
 
-           
-            {image ? (
+
+            {hasImage ? (
               <div className="absolute bottom-[84px] right-5 top-5 w-[220px]">
                 {photo("h-full w-full rounded-xl", title)}
               </div>
@@ -637,10 +659,10 @@ function PostCard({
             <div className="relative z-10 flex flex-1 flex-col p-6">
               {categoryPill}
 
-              <div className={`mt-4 ${image ? "max-w-[290px]" : "max-w-[430px]"}`}>
+              <div className={`mt-4 ${hasImage ? "max-w-[290px]" : "max-w-[430px]"}`}>
                 {titleElement}
               </div>
-              <div className={`mt-2 ${image ? "max-w-[290px]" : "max-w-[430px]"}`}>
+              <div className={`mt-2 ${hasImage ? "max-w-[290px]" : "max-w-[430px]"}`}>
                 {captionElement}
               </div>
 
@@ -649,10 +671,10 @@ function PostCard({
           </>
         )}
 
-        
+
         {variant === "default" && (
           <div className="flex flex-1 flex-col">
-            {image && photo("aspect-[16/10] w-full shrink-0", title)}
+            {hasImage && photo("aspect-[16/10] w-full shrink-0", title)}
 
             <div className="flex flex-1 flex-col p-6">
               {categoryPill}
@@ -664,8 +686,8 @@ function PostCard({
         )}
       </article>
 
-    
-      {showComments && (
+
+      {showComments && createPortal(
         <div
           className="fixed inset-0 z-[200] flex items-center justify-center bg-[#211A29]/45 p-4"
           onClick={() => setShowComments(false)}
@@ -816,6 +838,8 @@ function PostCard({
             )}
           </section>
         </div>
+        ,
+        document.body
       )}
     </>
   );

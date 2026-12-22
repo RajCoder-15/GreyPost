@@ -1,5 +1,5 @@
 import { API_URL } from "../api";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Components/Navbar";
 import PostCard from "../Components/PostCard";
@@ -83,49 +83,70 @@ function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const mountedRef = useRef(true);
+
   useEffect(() => {
-    let active = true;
+    mountedRef.current = true;
 
-    async function fetchFeed() {
-      try {
-        const response = await fetch(`${API_URL}/getFeed`, {
-          credentials: "include"
-        });
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
-        if (response.status === 401 || response.status === 403) {
-          navigate("/login");
-          return;
-        }
+  // Loads the feed. Also used after writing a new post, so no manual refresh is needed.
+  const fetchFeed = useCallback(async () => {
+    try {
+      const response = await fetch(`${API_URL}/getFeed`, {
+        credentials: "include"
+      });
 
-        const data = await response.json();
+      if (response.status === 401 || response.status === 403) {
+        navigate("/login");
+        return;
+      }
 
-        if (!response.ok) {
-          throw new Error(data.message || "Unable to load feed");
-        }
+      const data = await response.json();
 
-        if (!active) return;
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to load feed");
+      }
 
-        setPosts(data.posts || []);
-        setCurrentUserId(data.currentUserId || "");
+      if (!mountedRef.current) return;
 
-        setFollowingIds(
-          (data.following || []).map(user => String(user?._id || user))
-        );
-      } catch (err) {
-        if (active) {
-          setError(err.message || "Something went wrong");
-        }
-      } finally {
-        if (active) setLoading(false);
+      setPosts(data.posts || []);
+      setCurrentUserId(data.currentUserId || "");
+
+      setFollowingIds(
+        (data.following || []).map(user => String(user?._id || user))
+      );
+      setError("");
+    } catch (err) {
+      if (mountedRef.current) {
+        setError(err.message || "Something went wrong");
+      }
+    } finally {
+      if (mountedRef.current) setLoading(false);
+    }
+  }, [navigate]);
+
+  useEffect(() => {
+    fetchFeed();
+  }, [fetchFeed]);
+
+  // Quietly refresh when the user comes back to this tab
+  useEffect(() => {
+    function refreshWhenVisible() {
+      if (document.visibilityState === "visible") {
+        fetchFeed();
       }
     }
 
-    fetchFeed();
+    document.addEventListener("visibilitychange", refreshWhenVisible);
 
     return () => {
-      active = false;
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
-  }, [navigate]);
+  }, [fetchFeed]);
 
   useEffect(() => {
     function handleCategoryChange(event) {
@@ -183,6 +204,7 @@ function Home() {
           image={getImageUrl(post.image)}
           caption={post.content}
           likes={post.likes || []}
+          commentsCount={post.commentsCount || 0}
           isFollowing={followingIds.includes(String(author._id))}
           variant={layout.variant}
         />
@@ -198,12 +220,12 @@ function Home() {
 
   return (
     <div
-      className="min-h-screen text-[#211A29] transition-colors duration-300"
-      style={{ backgroundColor: "var(--gp-bg, #F8EDEA)" }}
+      className="min-h-screen transition-colors duration-300"
+      style={{ backgroundColor: "var(--gp-bg, #F8EDEA)", color: "var(--gp-text, #211A29)" }}
     >
       <style>{animationStyles}</style>
 
-      <Navbar />
+      <Navbar onPostCreated={fetchFeed} />
 
       <main className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12">
 
@@ -213,12 +235,12 @@ function Home() {
               The GreyPost Journal
             </p>
 
-            <h1 className="font-serif text-[36px] font-bold leading-[1.1] tracking-tight text-[#211A29] sm:text-[42px] lg:text-[46px]">
+            <h1 className="font-serif text-[36px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[42px] lg:text-[46px]">
               Discover something{" "}
               <span className="text-[#6B2FA0]">new.</span>
             </h1>
 
-            <p className="mt-3 text-[17px] text-[#6F6474]">
+            <p className="mt-3 text-[17px] text-ink-muted">
               From the community
             </p>
           </div>
@@ -288,13 +310,13 @@ function Home() {
 
         <section className="pt-2">
           <div className="mb-5">
-            <h2 className="font-sans text-[30px] font-bold tracking-tight text-[#211A29]">
+            <h2 className="font-sans text-[30px] font-bold tracking-tight text-ink">
               Latest stories
             </h2>
           </div>
 
           {loading ? (
-            <div className="flex min-h-[300px] items-center justify-center gap-3 text-[#817482]">
+            <div className="flex min-h-[300px] items-center justify-center gap-3 text-ink-muted">
               <LoaderCircle size={20} className="animate-spin" />
               Loading stories...
             </div>
