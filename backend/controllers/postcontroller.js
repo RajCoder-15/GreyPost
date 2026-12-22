@@ -3,7 +3,7 @@ const postModel = require("../models/post");
 const userModel = require("../models/user");
 const notificationModel = require("../models/notification");
 const cloudinary = require("../config/cloudinary");
-
+const { attachCommentCounts } = require("../utils/commentCounts");
 const allowedCategories = [
     "Technology",
     "Productivity",
@@ -252,32 +252,13 @@ const getFeed = async (req, res) => {
             });
         }
 
-        const followingIds = currentUser.following.map(
-            id => id.toString()
-        );
-
+        
         const posts = await postModel
             .find({})
             .populate("user", "username name profilepic")
             .sort({ date: -1 });
 
-        const followingPosts = [];
-        const otherPosts = [];
-
-        posts.forEach(post => {
-            const authorId = post.user?._id?.toString();
-
-            if (followingIds.includes(authorId)) {
-                followingPosts.push(post);
-            } else {
-                otherPosts.push(post);
-            }
-        });
-
-        const sortedPosts = [
-            ...followingPosts,
-            ...otherPosts
-        ];
+        const sortedPosts = await attachCommentCounts(posts);
 
         return res.status(200).json({
             posts: sortedPosts,

@@ -1,6 +1,6 @@
 const userModel = require("../models/user");
 const cloudinary = require("../config/cloudinary");
-
+const { attachCommentCounts } = require("../utils/commentCounts");
 
 
 const getProfile = async (req, res) => {
@@ -34,16 +34,19 @@ const getProfile = async (req, res) => {
             .findById(req.user.userid)
             .select("-password");
 
-        return res.status(200).json({
-            user,
-            currentUser
-        });
-    } catch (error) {
-        console.error("Get profile error:", error);
+            const userData = user.toObject();
+            userData.posts = await attachCommentCounts(userData.posts || []);
 
-        return res.status(500).json({
-            message: "Failed to load profile"
-        });
+            return res.status(200).json({
+                user: userData,
+                currentUser
+            });
+        } catch (error) {
+            console.error("Get profile error:", error);
+
+            return res.status(500).json({
+                message: "Failed to load profile"
+            });
     }
 };
 
@@ -79,10 +82,13 @@ const getUserProfile = async (req, res) => {
             .findById(req.user.userid)
             .select("-password");
 
-        return res.status(200).json({
-            user,
-            currentUser
-        });
+            const userData = user.toObject();
+            userData.posts = await attachCommentCounts(userData.posts || []);
+
+            return res.status(200).json({
+                user: userData,
+                currentUser
+            });
     } catch (error) {
         console.error("Get user profile error:", error);
 
