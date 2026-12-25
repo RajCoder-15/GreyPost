@@ -11,11 +11,13 @@ import {
     ListFilter,
     ChevronDown,
     Check,
-    Palette
+    Palette,
+    Bookmark
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import CreatePostModal from "./CreatePostModal";
+import AssistantLauncher from "./AssistantLauncher";
 import {
     themeOptions,
     DEFAULT_THEME,
@@ -303,6 +305,17 @@ function Navbar({ onPostCreated }) {
                                     <House size={21} />
                                 </button>
 
+                                
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/bookmarks")}
+                                    aria-label="Saved stories"
+                                    title="Saved stories"
+                                    className="hidden h-10 w-10 items-center justify-center rounded-full text-[#2B2230] transition hover:bg-[#F0E5F1] sm:flex"
+                                >
+                                    <Bookmark size={21} />
+                                </button>
+
                                 <div className="relative" ref={themeRef}>
                                     <button
                                         type="button"
@@ -447,6 +460,8 @@ function Navbar({ onPostCreated }) {
                     )}
                 </nav>
             </header>
+
+            {!showModal && <AssistantLauncher />}
 
             {showModal && (
                 <CreatePostModal
