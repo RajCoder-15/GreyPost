@@ -220,6 +220,11 @@ const deletePost = async (req, res) => {
         }
 
         await postModel.findByIdAndDelete(req.params.id);
+        
+        await userModel.updateMany(
+            { bookmarks: post._id },
+            { $pull: { bookmarks: post._id } }
+        );
 
         await userModel.findByIdAndUpdate(
             req.user.userid,
@@ -263,7 +268,8 @@ const getFeed = async (req, res) => {
         return res.status(200).json({
             posts: sortedPosts,
             currentUserId: currentUser._id,
-            following: currentUser.following
+            following: currentUser.following,
+            bookmarks: currentUser.bookmarks || []
         });
     } catch (error) {
         console.error("Get feed error:", error);
