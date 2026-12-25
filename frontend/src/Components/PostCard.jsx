@@ -2,6 +2,7 @@ import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 import {
   Heart,
+  Bookmark,
   MessageCircle,
   UserPlus,
   UserCheck,
@@ -30,6 +31,8 @@ function PostCard({
   caption,
   likes: initialLikes = [],
   commentsCount: initialCommentsCount = 0,
+  bookmarked: initialBookmarked = false,
+  onBookmarkChange,
   isFollowing: initialFollowing,
   variant = "default",
   onEdit,
@@ -43,6 +46,8 @@ function PostCard({
   const [likesCount, setLikesCount] = useState(initialLikes.length);
   const [following, setFollowing] = useState(initialFollowing);
   const [commentsCount, setCommentsCount] = useState(initialCommentsCount);
+  const [saved, setSaved] = useState(initialBookmarked);
+  const [savingBookmark, setSavingBookmark] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState([]);
@@ -64,6 +69,10 @@ function PostCard({
   useEffect(() => {
     setFollowing(initialFollowing);
   }, [initialFollowing]);
+  
+  useEffect(() => {
+    setSaved(initialBookmarked);
+  }, [initialBookmarked]);
 
   // keep the comment count in sync when the feed is refreshed
   useEffect(() => {
@@ -141,6 +150,36 @@ function PostCard({
       console.error(error);
     } finally {
       setLikeLoading(false);
+    }
+  }
+
+  async function toggleBookmark() {
+    if (savingBookmark) return;
+
+    const nextValue = !saved;
+
+    setSaved(nextValue);
+    setSavingBookmark(true);
+
+    try {
+      const response = await fetch(
+        `${API_URL}/bookmarks/${postId}`,
+        { method: "POST", credentials: "include" }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to save story");
+      }
+
+      setSaved(Boolean(data.bookmarked));
+      onBookmarkChange?.(postId, Boolean(data.bookmarked));
+    } catch (error) {
+      console.error(error);
+      setSaved(!nextValue);
+    } finally {
+      setSavingBookmark(false);
     }
   }
 
@@ -472,9 +511,23 @@ function PostCard({
             title={following ? "Following" : "Follow"}
             className={iconButton}
           >
-            {following ? <UserCheck size={17} /> : <UserPlus size={17} />}
+        {following ? <UserCheck size={17} /> : <UserPlus size={17} />}
           </button>
         )}
+
+        <button
+          type="button"
+          onClick={toggleBookmark}
+          disabled={savingBookmark}
+          aria-label={saved ? "Remove from saved stories" : "Save story"}
+          aria-pressed={saved}
+          title={saved ? "Saved" : "Save"}
+          className={`${iconButton} ${
+            saved ? (dark ? "!text-[#F2B277]" : "!text-[#6B2FA0]") : ""
+          }`}
+        >
+          <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
+        </button>
       </div>
     );
   }
