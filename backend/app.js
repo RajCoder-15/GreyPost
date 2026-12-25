@@ -36,12 +36,16 @@ const userRoutes = require("./routes/userroutes");
 const postRoutes = require("./routes/postroutes");
 const commentRoutes = require("./routes/commentroutes");
 const notificationRoutes = require("./routes/notificationroutes");
+const bookmarkRoutes = require("./routes/bookmarkroutes");
+const assistantRoutes = require("./routes/assistantroutes");
 
 app.use("/", authRoutes);
 app.use("/", userRoutes);
 app.use("/", postRoutes);
 app.use("/comments", commentRoutes);
 app.use("/notifications", notificationRoutes);
+app.use("/bookmarks", bookmarkRoutes);
+app.use("/assistant", assistantRoutes);
 
 
 app.get("/", (req, res) => {
