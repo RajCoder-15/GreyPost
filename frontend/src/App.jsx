@@ -10,7 +10,7 @@ import UserProfile from "./pages/userProfile";
 import FollowList from "./pages/FollowList";
 import Notifications from "./pages/Notifications";
 import ForgotPassword from "./pages/ForgotPassword";
-
+import Bookmarks from "./pages/Bookmarks";
 function App() {
     return (
         <BrowserRouter>
@@ -24,6 +24,7 @@ function App() {
                 <Route path="/profile/:username" element={<UserProfile />} />
                 <Route path="/edit-profile" element={<EditProfile />} />
                 <Route path="/notifications" element={<Notifications />} />
+                <Route path="/bookmarks" element={<Bookmarks />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
             </Routes>
         </BrowserRouter>
