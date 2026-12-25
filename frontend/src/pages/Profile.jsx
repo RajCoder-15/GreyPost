@@ -10,6 +10,7 @@ import {
     AtSign,
     Camera,
     ImagePlus,
+    Bookmark,
     X
 } from "lucide-react";
 import Navbar from "../Components/Navbar";
@@ -472,7 +473,15 @@ function Profile() {
                                 <Pencil size={15} />
                                 Edit profile
                             </button>
-
+                            
+                            <button
+                                type="button"
+                                onClick={() => navigate("/bookmarks")}
+                                className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-[#D8C8DB] px-4 py-2.5 text-sm font-semibold text-[#5B3A78] transition hover:bg-[#F5ECF8]"
+                            >
+                                <Bookmark size={15} />
+                                Saved stories
+                            </button>
                             <div className="mt-5 grid grid-cols-3 divide-x divide-[#EADDE7] rounded-2xl bg-[#FAF0F1] py-3 text-center">
                                 <div className="px-2">
                                     <p className="text-xl font-bold tabular-nums">{posts.length}</p>
@@ -672,6 +681,9 @@ function Profile() {
                                             caption={post.content || ""}
                                             likes={post.likes || []}
                                             commentsCount={post.commentsCount || 0}
+                                            bookmarked={(profile.currentUser?.bookmarks || []).some(
+                                                (id) => String(id) === String(post._id)
+                                            )}
                                             isFollowing={false}
                                             variant="default"
                                             onEdit={() => startEdit(post)}
