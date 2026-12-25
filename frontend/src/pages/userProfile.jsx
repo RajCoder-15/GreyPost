@@ -296,6 +296,9 @@ function UserProfile() {
                                     date={post.date}
                                     profilepic={post.user?.profilepic || user.profilepic}
                                     commentsCount={post.commentsCount || 0}
+                                    bookmarked={(currentUser.bookmarks || []).some(
+                                        (id) => String(id) === String(post._id)
+                                    )}
                                     username={post.user?.username || user.username}
                                     userId={post.user?._id || user._id}
                                     currentUserId={currentUser._id}
