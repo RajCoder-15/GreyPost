@@ -103,6 +103,13 @@ const userSchema = mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: "user"
         }
+    ],
+
+    bookmarks: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "post"
+        }
     ]
 });
 
