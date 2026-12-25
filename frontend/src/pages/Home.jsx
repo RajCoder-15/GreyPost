@@ -79,6 +79,7 @@ function Home() {
   const [posts, setPosts] = useState([]);
   const [currentUserId, setCurrentUserId] = useState("");
   const [followingIds, setFollowingIds] = useState([]);
+  const [bookmarkedIds, setBookmarkedIds] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -119,6 +120,7 @@ function Home() {
       setFollowingIds(
         (data.following || []).map(user => String(user?._id || user))
       );
+      setBookmarkedIds((data.bookmarks || []).map(String));
       setError("");
     } catch (err) {
       if (mountedRef.current) {
@@ -205,6 +207,7 @@ function Home() {
           caption={post.content}
           likes={post.likes || []}
           commentsCount={post.commentsCount || 0}
+          bookmarked={bookmarkedIds.includes(String(post._id))}
           isFollowing={followingIds.includes(String(author._id))}
           variant={layout.variant}
         />
