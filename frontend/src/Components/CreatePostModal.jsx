@@ -1,4 +1,5 @@
 import { API_URL } from "../api";
+import AssistantChat from "./AssistantChat";
 
 import { useEffect, useState } from "react";
 import {
@@ -8,7 +9,8 @@ import {
     LoaderCircle,
     AlertCircle,
     Trash2,
-    FileText
+    FileText,
+    Sparkles
 } from "lucide-react";
 
 const categories = [
@@ -29,6 +31,7 @@ function CreatePostModal({ onClose, onPostCreated }) {
     const [preview, setPreview] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [showAssistant, setShowAssistant] = useState(false);
 
     useEffect(() => {
         if (!preview) return;
@@ -64,6 +67,23 @@ function CreatePostModal({ onClose, onPostCreated }) {
         setError("");
         setImage(file);
         setPreview(URL.createObjectURL(file));
+    }
+
+    // called when the user taps "Use as caption" / "Use as title" in the AI helper
+    function handleUseSuggestion({ text, kind, category: suggestedCategory }) {
+        if (kind === "title") {
+            setTitle(text.slice(0, 150));
+        } else {
+            setContent(text.slice(0, 20000));
+        }
+
+        if (suggestedCategory && categories.includes(suggestedCategory)) {
+            setCategory(suggestedCategory);
+        }
+
+        document
+            .getElementById("article-content")
+            ?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function removeImage() {
@@ -122,14 +142,14 @@ function CreatePostModal({ onClose, onPostCreated }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#211c18]/60 p-3 sm:p-6">
-            <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e8dfd4] bg-[#faf7f1] shadow-2xl">
-                <div className="flex items-center justify-between border-b border-[#e8dfd4] px-6 py-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#211A29]/60 p-3 sm:p-6">
+            <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#EADDE7] bg-[#FFFBF9] shadow-2xl">
+                <div className="flex items-center justify-between border-b border-[#EADDE7] px-6 py-5">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a45b37]">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B2FA0]">
                             GreyPost Journal
                         </p>
-                        <h2 className="mt-1 font-serif text-2xl text-[#302820]">
+                        <h2 className="mt-1 font-serif text-2xl text-[#211A29]">
                             Write an article
                         </h2>
                     </div>
@@ -138,7 +158,7 @@ function CreatePostModal({ onClose, onPostCreated }) {
                         type="button"
                         onClick={onClose}
                         disabled={loading}
-                        className="rounded-full p-2 text-[#75695e] transition hover:bg-[#eee7dc] hover:text-[#302820] disabled:opacity-50"
+                        className="rounded-full p-2 text-[#6F6474] transition hover:bg-[#F0E5F1] hover:text-[#211A29] disabled:opacity-50"
                     >
                         <X size={21} />
                     </button>
@@ -149,7 +169,7 @@ function CreatePostModal({ onClose, onPostCreated }) {
                         <div>
                             <label
                                 htmlFor="article-title"
-                                className="mb-2 block text-sm font-semibold text-[#514438]"
+                                className="mb-2 block text-sm font-semibold text-[#3A2D3F]"
                             >
                                 Article title
                             </label>
@@ -161,14 +181,14 @@ function CreatePostModal({ onClose, onPostCreated }) {
                                 onChange={(event) => setTitle(event.target.value)}
                                 maxLength={150}
                                 placeholder="Give your story a meaningful title..."
-                                className="w-full rounded-lg border border-[#e4d9cb] bg-white px-4 py-3 font-serif text-xl text-[#302820] outline-none transition placeholder:text-[#b5a99c] focus:border-[#a45b37]"
+                                className="w-full rounded-lg border border-[#E5D9E8] bg-white px-4 py-3 font-serif text-xl text-[#211A29] outline-none transition placeholder:text-[#A99AAD] focus:border-[#6B2FA0]"
                             />
                         </div>
 
                         <div>
                             <label
                                 htmlFor="article-category"
-                                className="mb-2 block text-sm font-semibold text-[#514438]"
+                                className="mb-2 block text-sm font-semibold text-[#3A2D3F]"
                             >
                                 Category
                             </label>
@@ -177,7 +197,7 @@ function CreatePostModal({ onClose, onPostCreated }) {
                                 id="article-category"
                                 value={category}
                                 onChange={(event) => setCategory(event.target.value)}
-                                className="w-full rounded-lg border border-[#e4d9cb] bg-white px-4 py-3 text-sm text-[#514438] outline-none focus:border-[#a45b37]"
+                                className="w-full rounded-lg border border-[#E5D9E8] bg-white px-4 py-3 text-sm text-[#3A2D3F] outline-none focus:border-[#6B2FA0]"
                             >
                                 {categories.map((item) => (
                                     <option key={item} value={item}>
@@ -188,12 +208,24 @@ function CreatePostModal({ onClose, onPostCreated }) {
                         </div>
 
                         <div>
-                            <label
-                                htmlFor="article-content"
-                                className="mb-2 block text-sm font-semibold text-[#514438]"
-                            >
-                                Your story
-                            </label>
+                            <div className="mb-2 flex items-center justify-between gap-3">
+                                <label
+                                    htmlFor="article-content"
+                                    className="block text-sm font-semibold text-[#3A2D3F]"
+                                >
+                                    Your story
+                                </label>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAssistant(previous => !previous)}
+                                    aria-expanded={showAssistant}
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D8C8DB] bg-white px-3 py-1.5 text-xs font-semibold text-[#5B3A78] transition hover:bg-[#F5ECF8]"
+                                >
+                                    <Sparkles size={14} />
+                                    {showAssistant ? "Hide AI helper" : "Need a caption? Ask AI"}
+                                </button>
+                            </div>
 
                             <textarea
                                 id="article-content"
@@ -202,21 +234,30 @@ function CreatePostModal({ onClose, onPostCreated }) {
                                 maxLength={20000}
                                 rows={12}
                                 placeholder="Start writing your thoughts, ideas and experiences..."
-                                className="min-h-[280px] w-full resize-y rounded-lg border border-[#e4d9cb] bg-white px-4 py-4 text-[15px] leading-7 text-[#40372e] outline-none transition placeholder:text-[#b5a99c] focus:border-[#a45b37]"
+                                className="min-h-[280px] w-full resize-y rounded-lg border border-[#E5D9E8] bg-white px-4 py-4 text-[15px] leading-7 text-[#3A2D3F] outline-none transition placeholder:text-[#A99AAD] focus:border-[#6B2FA0]"
                             />
 
-                            <p className="mt-2 text-right text-xs text-[#948679]">
+                            <p className="mt-2 text-right text-xs text-[#8A7D8E]">
                                 {content.length.toLocaleString()} / 20,000 characters
                             </p>
+
+                            {showAssistant && (
+                                <div className="mt-3 h-[430px] overflow-hidden rounded-xl border border-[#E5D9E8]">
+                                    <AssistantChat
+                                        onUseSuggestion={handleUseSuggestion}
+                                        coverImage={image}
+                                    />
+                                </div>
+                            )}
                         </div>
 
                         <div>
-                            <p className="mb-2 block text-sm font-semibold text-[#514438]">
-                                Cover image <span className="font-normal text-[#948679]">(optional)</span>
+                            <p className="mb-2 block text-sm font-semibold text-[#3A2D3F]">
+                                Cover image <span className="font-normal text-[#8A7D8E]">(optional)</span>
                             </p>
 
                             {preview ? (
-                                <div className="relative overflow-hidden rounded-xl border border-[#e4d9cb]">
+                                <div className="relative overflow-hidden rounded-xl border border-[#E5D9E8]">
                                     <img
                                         src={preview}
                                         alt="Article cover preview"
@@ -226,7 +267,7 @@ function CreatePostModal({ onClose, onPostCreated }) {
                                     <button
                                         type="button"
                                         onClick={removeImage}
-                                        className="absolute right-3 top-3 flex items-center gap-2 rounded-lg bg-[#302820]/85 px-3 py-2 text-xs font-medium text-white transition hover:bg-[#302820]"
+                                        className="absolute right-3 top-3 flex items-center gap-2 rounded-lg bg-[#211A29]/85 px-3 py-2 text-xs font-medium text-white transition hover:bg-[#211A29]"
                                     >
                                         <Trash2 size={14} />
                                         Remove
@@ -235,13 +276,13 @@ function CreatePostModal({ onClose, onPostCreated }) {
                             ) : (
                                 <label
                                     htmlFor="article-image"
-                                    className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#cdbba8] bg-[#f4eee5] px-5 py-8 text-center transition hover:border-[#a45b37] hover:bg-[#f0e7db]"
+                                    className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#D8C8DB] bg-[#F5ECF8] px-5 py-8 text-center transition hover:border-[#6B2FA0] hover:bg-[#EFE2F4]"
                                 >
-                                    <ImagePlus size={27} className="mb-3 text-[#a45b37]" />
-                                    <span className="text-sm font-semibold text-[#514438]">
+                                    <ImagePlus size={27} className="mb-3 text-[#6B2FA0]" />
+                                    <span className="text-sm font-semibold text-[#3A2D3F]">
                                         Add a cover image
                                     </span>
-                                    <span className="mt-1 text-xs text-[#948679]">
+                                    <span className="mt-1 text-xs text-[#8A7D8E]">
                                         JPG, PNG or WEBP · Maximum 5 MB
                                     </span>
                                 </label>
@@ -264,8 +305,8 @@ function CreatePostModal({ onClose, onPostCreated }) {
                         )}
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 border-t border-[#e8dfd4] bg-[#f6f1e9] px-6 py-4">
-                        <div className="hidden items-center gap-2 text-xs text-[#948679] sm:flex">
+                    <div className="flex items-center justify-between gap-3 border-t border-[#EADDE7] bg-[#FAF0F1] px-6 py-4">
+                        <div className="hidden items-center gap-2 text-xs text-[#8A7D8E] sm:flex">
                             <FileText size={16} />
                             Take your time. Make it worth reading.
                         </div>
@@ -273,7 +314,7 @@ function CreatePostModal({ onClose, onPostCreated }) {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="ml-auto flex items-center gap-2 rounded-lg bg-[#a45b37] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#87472b] disabled:cursor-not-allowed disabled:opacity-60"
+                            className="ml-auto flex items-center gap-2 rounded-lg bg-[#4A2650] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#623468] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             {loading ? (
                                 <>
